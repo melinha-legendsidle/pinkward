@@ -1,6 +1,6 @@
 # PINKWARD
 
-A minha extensão de Chrome pro [Legends Idle](https://legendsidle.lol/). Versão 8.6, beta.
+A minha extensão de Chrome pro [Legends Idle](https://legendsidle.lol/). Versão 9.1. LANÇADA e gratuita pra todo mundo.
 
 Ela olha seu time, sua mochila e seu baú, e fala o que vale fazer agora.
 
@@ -12,7 +12,7 @@ Joga Legends Idle? Então vem pro Hospício. É o meu clã, mas o Discord é abe
 
 ## O que ela faz
 
-- **Build:** confere baú, mochila e corpo. O conjunto da wiki entra primeiro, mesmo perdendo até 5% de Poder. No resto, só troca se o Poder subir. Você pode pôr seus campeões em ordem, do 1 ao 4: o 1º escolhe item primeiro. Com a ordem ligada, o de baixo pode ceder até 3% do Poder dele.
+- **Build:** confere baú, mochila e corpo. O conjunto da wiki entra primeiro, mesmo perdendo até 5% de Poder, e só cede pra item de letra maior que dá mais Poder. No resto, só troca se o Poder subir. Você pode arrastar seus campeões pra pôr em ordem, do 1 ao 4: o 1º escolhe item primeiro. Com a ordem ligada, o de baixo pode ceder até 3% do Poder dele.
 - **XP:** vê no Mapa do jogo onde cada campeão ganha mais XP e manda ele pra lá. Dá pra desligar.
 - **Lista de prioridade:** os itens de cada campeão, do melhor pro menos importante.
 - **Árvore e skills:** gasta os pontos sozinha, seguindo o caminho de cada campeão. Dá pra desligar.
@@ -50,4 +50,4 @@ Só no computador, no Google Chrome.
 
 ## Deu erro?
 
-É BETA. Vai em **Regras** > **Copiar o diário**, cola no canal **dúvidas** do [Discord do Hospício](https://discord.gg/hFtCZCgKud) e conta o que aconteceu.
+Vai em **Regras** > **Copiar o diário**, cola no canal **dúvidas** do [Discord do Hospício](https://discord.gg/hFtCZCgKud) e conta o que aconteceu.
