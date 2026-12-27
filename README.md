@@ -4,6 +4,14 @@ A minha extensão de Chrome pro [Legends Idle](https://legendsidle.lol/). Versã
 
 Ela olha seu time, sua mochila, seu baú e o Mercado, e fala o que vale fazer agora.
 
+## Entra no Hospício da Mel
+
+Joga Legends Idle? Então vem pro Hospício. É o meu clã, mas o Discord é aberto pra TODO MUNDO que joga: tem build, mercado, dicas, gente pra tirar dúvida, e é lá que saem os avisos da PINKWARD.
+
+[![ENTRAR NO HOSPÍCIO](https://img.shields.io/badge/ENTRAR_NO_HOSP%C3%8DCIO-ff2e8e?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/hFtCZCgKud)
+
+## O que ela faz
+
 - **Montar o time:** confere baú, mochila e corpo, e só troca se o Poder subir. Ninguém cai.
 - **Lista de prioridade:** os itens de cada campeão, do melhor pro menos importante.
 - **Árvore e skills:** gasta os pontos sozinha, seguindo o caminho de cada campeão. Dá pra desligar.
@@ -40,4 +48,4 @@ Só no computador, no Google Chrome.
 
 ## Deu erro?
 
-É BETA. Vai em **Regras** > **Copiar o diário** e me manda, contando o que aconteceu.
+É BETA. Vai em **Regras** > **Copiar o diário**, cola no canal **dúvidas** do [Discord do Hospício](https://discord.gg/hFtCZCgKud) e conta o que aconteceu.
