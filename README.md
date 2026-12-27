@@ -1,6 +1,6 @@
 # PINKWARD
 
-A minha extensão de Chrome pro [Legends Idle](https://legendsidle.lol/). Versão 8.4, beta.
+A minha extensão de Chrome pro [Legends Idle](https://legendsidle.lol/). Versão 8.6, beta.
 
 Ela olha seu time, sua mochila e seu baú, e fala o que vale fazer agora.
 
@@ -16,7 +16,7 @@ Joga Legends Idle? Então vem pro Hospício. É o meu clã, mas o Discord é abe
 - **XP:** vê no Mapa do jogo onde cada campeão ganha mais XP e manda ele pra lá. Dá pra desligar.
 - **Lista de prioridade:** os itens de cada campeão, do melhor pro menos importante.
 - **Árvore e skills:** gasta os pontos sozinha, seguindo o caminho de cada campeão. Dá pra desligar.
-- **Mochila:** o que vestir, juntar, derreter e guardar. Lendário NUNCA é derretido.
+- **Mochila:** o que vestir, juntar, derreter e guardar. Lendário ela NUNCA derrete sozinha: só se você marcar o item e confirmar.
 - **Mercado:** PAUSADO. Por enquanto ela não faz nada no Mercado, até o jogo anunciar o que pode.
 
 ## Como instalar
