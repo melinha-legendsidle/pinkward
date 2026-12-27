@@ -13,7 +13,7 @@ chrome.runtime.onMessage.addListener((m, q, r) => {
 });
 chrome.notifications.onClicked.addListener(id => { chrome.notifications.clear(id); mostrar({ t: "abrir", aba: id.split("|")[1] }); });
 chrome.action.onClicked.addListener(() => mostrar({ t: "abrir", aba: "calls" }));
-chrome.alarms.create("olhar", { periodInMinutes: .5 });
+chrome.alarms.get("olhar").then(a => a || chrome.alarms.create("olhar", { periodInMinutes: .5 })); // criar de novo a cada vez que eu acordo zerava a contagem
 chrome.alarms.onAlarm.addListener(async () => { for (const a of await abas()) chrome.tabs.sendMessage(a.id, { t: "olhar" }).catch(() => { }); });
 
 /* Atualização sozinha: quando os arquivos da pasta mudam, ela confere se chegaram inteiros e se recarrega.

@@ -6,6 +6,8 @@ const PW = (() => {
   const D = PW_D, I = D.itens, C = D.camp;
   const LETRAS = ["D", "C", "B", "A", "S", "SS", "SSS"], PESO = { D: .73, C: .82, B: .91, A: 1, S: 1.1, SS: 1.21, SSS: 1.34 }, GANHO = [0, 2, 4, 7, 10, 14, 18, 23, 29, 36, 45];
   const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`´]/g, "'").toLowerCase().replace(/\s+/g, " ").trim();
+  // Texto escrito no masculino, falado certo pra cada campeão.
+  const FEM = /^(zeri|irelia|lux|ahri|katarina|lulu)$/, ge = (id, t) => FEM.test(id) && t ? t.replace(/(^|[^a-zà-ÿ])([Ee])le(?![a-zà-ÿ])/g, "$1$2la").replace(/(^|[^a-zà-ÿ])([DdNn])ele(?![a-zà-ÿ])/g, "$1$2ela") : t;
   const PORNOME = {}; for (const k in I) PORNOME[norm(I[k][0])] = k;
   const CAMPNOME = {}; for (const k in C) CAMPNOME[norm(C[k].n)] = k;
   const inteiro = n => Math.round(n).toLocaleString("pt-BR");
@@ -45,10 +47,10 @@ const PW = (() => {
   function combina(item, id, p, arv) {
     const c = C[id]; if (!c || !I[item]) return { n: 0, por: "" };
     if (p !== undefined && p !== null && c.p[p].s.includes(item)) return { n: 3, por: `está no conjunto do caminho ${c.p[p].n}` };
-    const brilha = c.p.flatMap((q, j) => q.t.filter(t => t[7].includes(item)).map(t => ({ t, j }))), ja = arv && brilha.find(x => arv[x.t[0]] > 0); if (ja) return { n: 3, por: `brilha com ${ja.t[1]}, que ele já tem` };
+    const brilha = c.p.flatMap((q, j) => q.t.filter(t => t[7].includes(item)).map(t => ({ t, j }))), ja = arv && brilha.find(x => arv[x.t[0]] > 0); if (ja) return { n: 3, por: `brilha com ${ja.t[1]}, que ${ge(id, "ele")} já tem` };
     const cam = brilha.find(x => x.j === p); if (cam) return { n: 2, por: `brilha com ${cam.t[1]}` };
     const o = c.p.find(q => q.s.includes(item)); if (o) return { n: 2, fora: o.n, por: `serve se você trocar pro caminho ${o.n}` };
-    const f = I[item][2].split(", ").find(x => x && c.f.includes(x)); return f ? { n: 1, por: `é de ${f}, família dele` } : { n: 0, por: "" };
+    const f = I[item][2].split(", ").find(x => x && c.f.includes(x)); return f ? { n: 1, por: `é de ${f}, família ${ge(id, "dele")}` } : { n: 0, por: "" };
   }
   // leitura: { campeão: { itens: { chave: {dif, total, lugar} } } }. Cada item vai pra quem ganha mais com ele, até 3 trocas por campeão.
   function planejar(leitura, quantos, time) {
@@ -149,5 +151,5 @@ const PW = (() => {
 
   /* ---------- relógio do jogo: o dia vira às 6h de Brasília ---------- */
   const dia = a => new Date(a - 9 * 36e5).toISOString().slice(0, 10); function viraEm(a, segunda) { const d = new Date(a); d.setUTCHours(9, 0, 0, 0); while (+d <= a || (segunda && d.getUTCDay() !== 1)) d.setUTCDate(d.getUTCDate() + 1); return d - a; }
-  return { abriu, D, I, C, LETRAS, GANHO, POSTURA, APICE, ZN, PORNOME, FAIXA_OURO, JUNTAR, norm, inteiro, curto, numero, tempo, cartao, zonaDe, parteXp, conselho, xpAte, rotulo, chaveI, nomeI, daChave, forca, forcaDaFaixa, combina, planejar, palpite, trios, pontos, gasto, mapa, lerNo, lerArvore, nota, contexto, caminho, escolhido, segundo, rota, supor, quando, chaveV, faixaV, normalV, desconto, valido, foto, mudou, quemUsa, passa, selos, indicados, refino, dia, viraEm, nl };
+  return { ge, abriu, D, I, C, LETRAS, GANHO, POSTURA, APICE, ZN, PORNOME, FAIXA_OURO, JUNTAR, norm, inteiro, curto, numero, tempo, cartao, zonaDe, parteXp, conselho, xpAte, rotulo, chaveI, nomeI, daChave, forca, forcaDaFaixa, combina, planejar, palpite, trios, pontos, gasto, mapa, lerNo, lerArvore, nota, contexto, caminho, escolhido, segundo, rota, supor, quando, chaveV, faixaV, normalV, desconto, valido, foto, mudou, quemUsa, passa, selos, indicados, refino, dia, viraEm, nl };
 })();
