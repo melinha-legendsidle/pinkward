@@ -26,7 +26,7 @@ Só no computador, no Google Chrome.
 
 **1. Baixa a PINKWARD**, de um destes dois jeitos:
 
-- **Sem GitHub Desktop:** aqui nesta página, clica em **Code** > **Download ZIP** e extrai numa pasta que você não vai apagar.
+- **Sem GitHub Desktop:** [BAIXA O ZIP AQUI](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD.zip) e extrai numa pasta que você não vai apagar.
 - **Com atualização AUTOMÁTICA:** instala o [GitHub Desktop](https://desktop.github.com/) e aqui nesta página clica em **Code** > **Open with GitHub Desktop** > **Clone**.
 
 **2. Liga o Modo do desenvolvedor.** No Chrome, abre `chrome://extensions` e liga o botão no canto de cima. DEIXA LIGADO, sem ele a PINKWARD para.
@@ -38,7 +38,7 @@ Só no computador, no Google Chrome.
 ## Como atualizar
 
 - **Com o GitHub Desktop:** abre ele e clica em **Pull origin**. A PINKWARD troca de versão e se recarrega sozinha.
-- **Pelo ZIP:** baixa de novo e troca os arquivos da pasta pelos novos.
+- **Pelo ZIP:** baixa de novo no mesmo link e troca os arquivos da pasta pelos novos. Todas as versões ficam em [Releases](https://github.com/melinha-legendsidle/pinkward/releases).
 
 ## Antes de usar
 
