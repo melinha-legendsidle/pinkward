@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "PINKWARD · Legends Idle",
+  "short_name": "PINKWARD",
+  "version": "7.5",
+  "description": "Sua coach no Legends Idle: treina cada campeão do básico ao avançado, mostra o melhor item pelo Poder do jogo, vigia o Mercado e prepara a venda da mochila. Quem anuncia é você.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "notifications", "alarms"],
+  "host_permissions": ["https://legendsidle.lol/*"],
+  "background": { "service_worker": "sw.js" },
+  "content_scripts": [
+    { "matches": ["https://legendsidle.lol/*"], "js": ["pw-teclas.js"], "run_at": "document_start" },
+    { "matches": ["https://legendsidle.lol/*"], "js": ["dados.js", "pw-contas.js", "pw-treino.js", "pw-lista.js", "pw-marca.js", "pw-cara.js", "pw-painel.js"], "run_at": "document_idle" }
+  ],
+  "action": { "default_title": "Abrir a PINKWARD", "default_icon": { "16": "icones/16.png", "32": "icones/32.png", "48": "icones/48.png" } },
+  "icons": { "16": "icones/16.png", "32": "icones/32.png", "48": "icones/48.png", "128": "icones/128.png" }
+}
