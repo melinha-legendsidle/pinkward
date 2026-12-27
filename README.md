@@ -12,17 +12,25 @@ Ela olha seu time, sua mochila, seu baú e o Mercado, e fala o que vale fazer ag
 
 ## Como instalar
 
-Só no computador, no Google Chrome. Você faz uma vez só.
+Só no computador, no Google Chrome.
 
-1. Instala o [GitHub Desktop](https://desktop.github.com/).
-2. Aqui nesta página, clica em **Code** > **Open with GitHub Desktop** > **Clone**.
-3. No Chrome, abre `chrome://extensions` e liga o **Modo do desenvolvedor**, no canto de cima. DEIXA LIGADO, sem ele a PINKWARD para.
-4. Clica em **Carregar sem compactação** e escolhe a pasta **PINKWARD** que está dentro da pasta **pinkward** que o GitHub Desktop criou.
-5. Abre o Legends Idle e aperta F5. O olho rosa aparece no topo.
+> **AVISO RÁPIDO:** você só precisa baixar o GitHub Desktop se quiser atualização AUTOMÁTICA. Não quer? Vai pelo ZIP e pronto.
+
+**1. Baixa a PINKWARD**, de um destes dois jeitos:
+
+- **Sem GitHub Desktop:** aqui nesta página, clica em **Code** > **Download ZIP** e extrai numa pasta que você não vai apagar.
+- **Com atualização AUTOMÁTICA:** instala o [GitHub Desktop](https://desktop.github.com/) e aqui nesta página clica em **Code** > **Open with GitHub Desktop** > **Clone**.
+
+**2. Liga o Modo do desenvolvedor.** No Chrome, abre `chrome://extensions` e liga o botão no canto de cima. DEIXA LIGADO, sem ele a PINKWARD para.
+
+**3. Clica em Carregar sem compactação** e escolhe a pasta **PINKWARD** (a que tem o arquivo `manifest.json` dentro).
+
+**4. Abre o Legends Idle e aperta F5.** O olho rosa aparece no topo.
 
 ## Como atualizar
 
-Abre o GitHub Desktop e clica em **Fetch origin** e depois em **Pull origin**. A PINKWARD vê a versão nova e se recarrega quando você ficar uns segundos sem mexer. O jogo recarrega junto.
+- **Com o GitHub Desktop:** abre ele e clica em **Pull origin**. A PINKWARD troca de versão e se recarrega sozinha.
+- **Pelo ZIP:** baixa de novo e troca os arquivos da pasta pelos novos.
 
 ## Antes de usar
 
