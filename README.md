@@ -1,6 +1,6 @@
 # PINKWARD
 
-A minha extensão de Chrome pro [Legends Idle](https://legendsidle.lol/). Versão 7.6, beta.
+A minha extensão de Chrome pro [Legends Idle](https://legendsidle.lol/). Versão 8.4, beta.
 
 Ela olha seu time, sua mochila e seu baú, e fala o que vale fazer agora.
 
@@ -12,7 +12,8 @@ Joga Legends Idle? Então vem pro Hospício. É o meu clã, mas o Discord é abe
 
 ## O que ela faz
 
-- **Montar o time:** confere baú, mochila e corpo, e só troca se o Poder subir. Ninguém cai.
+- **Build:** confere baú, mochila e corpo. O conjunto da wiki entra primeiro, mesmo perdendo até 5% de Poder. No resto, só troca se o Poder subir. Você pode pôr seus campeões em ordem, do 1 ao 4: o 1º escolhe item primeiro. Com a ordem ligada, o de baixo pode ceder até 3% do Poder dele.
+- **XP:** vê no Mapa do jogo onde cada campeão ganha mais XP e manda ele pra lá. Dá pra desligar.
 - **Lista de prioridade:** os itens de cada campeão, do melhor pro menos importante.
 - **Árvore e skills:** gasta os pontos sozinha, seguindo o caminho de cada campeão. Dá pra desligar.
 - **Mochila:** o que vestir, juntar, derreter e guardar. Lendário NUNCA é derretido.
@@ -42,6 +43,7 @@ Só no computador, no Google Chrome.
 
 ## Antes de usar
 
+- **Corrigir a zona de XP já vem LIGADO.** Ela muda o campeão de zona sozinha quando você está uns segundos sem mexer. Quer farmar item numa zona? Clica em **Deixar quieto** nele, na aba **XP**.
 - **Upar skill sozinha já vem LIGADA.** Ponto confirmado só volta redistribuindo a árvore, e isso custa ouro. Não quer? Desliga em **Regras**.
 - Ela clica no jogo por você e não é oficial do Legends Idle. O jogo pode ter regra sobre isso, então usa por sua conta e risco.
 - Ela NÃO pede senha.
