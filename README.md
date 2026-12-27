@@ -1,8 +1,8 @@
 # PINKWARD
 
-A minha extensão de Chrome pro [Legends Idle](https://legendsidle.lol/). Versão 7.5, beta.
+A minha extensão de Chrome pro [Legends Idle](https://legendsidle.lol/). Versão 7.6, beta.
 
-Ela olha seu time, sua mochila, seu baú e o Mercado, e fala o que vale fazer agora.
+Ela olha seu time, sua mochila e seu baú, e fala o que vale fazer agora.
 
 ## Entra no Hospício da Mel
 
@@ -15,8 +15,8 @@ Joga Legends Idle? Então vem pro Hospício. É o meu clã, mas o Discord é abe
 - **Montar o time:** confere baú, mochila e corpo, e só troca se o Poder subir. Ninguém cai.
 - **Lista de prioridade:** os itens de cada campeão, do melhor pro menos importante.
 - **Árvore e skills:** gasta os pontos sozinha, seguindo o caminho de cada campeão. Dá pra desligar.
-- **Mochila:** o que vestir, vender, juntar, derreter e guardar. Lendário NUNCA é derretido.
-- **Mercado:** avisa quando aparece lendário bom ou barato. O clique em Anunciar é sempre seu.
+- **Mochila:** o que vestir, juntar, derreter e guardar. Lendário NUNCA é derretido.
+- **Mercado:** PAUSADO. Por enquanto ela não faz nada no Mercado, até o jogo anunciar o que pode.
 
 ## Como instalar
 
