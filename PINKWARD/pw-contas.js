@@ -1,4 +1,5 @@
 "use strict";
+const PW_MERCADO = false; // false: Mercado pausado. Não olha preço, não avisa, não abre e não prepara venda.
 // Contas da PINKWARD. Nada aqui mexe na página, então dá pra testar fora do jogo.
 const PW = (() => {
   const D = PW_D, I = D.itens, C = D.camp;
