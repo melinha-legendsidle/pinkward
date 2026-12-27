@@ -1,4 +1,5 @@
 "use strict";
+const PW_IRELIA = false; // Irelia: ao acertar na frente (Guinsoo primeiro), gastando no máximo 3% de Poder. false: não existe.
 const PW_MERCADO = false; // false: Mercado pausado. Não olha preço, não avisa, não abre e não prepara venda.
 // Contas da PINKWARD. Nada aqui mexe na página, então dá pra testar fora do jogo.
 const PW = (() => {

@@ -17,7 +17,7 @@ const PWL = (() => {
   /* ---- a lista pela wiki: { item: [motivos] } ---- */
   function tipos(c, m) {
     const e = ((m.edit || {})[c.id]) || {}, r = {}, poe = (k, t, txt) => { if (I[k] && (lend({ id: k }) || bota({ id: k }) || t === "pino" || t === "voce")) (r[k] ||= []).push({ t, txt }); }, P = C[c.id].p[c.p];
-    for (const k in e.pino || {}) poe(k, "pino", "você fixou"); for (const k in e.mais || {}) poe(k, "voce", "você pôs na lista"); for (const k of P.s) poe(k, "conj", `conjunto do caminho ${P.n}`);
+    for (const k in e.pino || {}) poe(k, "pino", "você fixou"); for (const k in e.ac || {}) poe(k, "pino", "prioridade da Irelia, ao acertar"); for (const k in e.mais || {}) poe(k, "voce", "você pôs na lista"); for (const k of P.s) poe(k, "conj", `conjunto do caminho ${P.n}`);
     C[c.id].p.forEach((q, j) => { for (const t of q.t) for (const k of t[7]) { const tem = (c.arv || {})[t[0]] > 0; if (tem || j === c.p) poe(k, tem ? "arv" : "arv2", tem ? `combina com ${t[1]}, que já está na árvore` : `vai combinar com ${t[1]}`); } });
     C[c.id].p.forEach(q => { if (q !== P) for (const k of q.s) if (r[k] || serve(c.id, c.p, k)) poe(k, "cam", `conjunto do caminho ${q.n}`); });
     for (const k in I) if (lend({ id: k }) && !r[k]) { const f = I[k][2].split(", ").find(x => x && C[c.id].f.includes(x)); if (f && serve(c.id, c.p, k)) poe(k, "fam", `família ${f}, que é dele`); }
@@ -39,12 +39,17 @@ const PWL = (() => {
   /* ---- estoque único: baú, mochila e o corpo dos quatro ---- */
   function estoque(m) { let u = 0; return [...(m.bau || []).map(x => ({ x, dono: "bau", u: ++u })), ...m.bolsa.map(x => ({ x, dono: "", u: ++u })), ...m.time.flatMap(c => (c.veste || []).map(x => ({ x, dono: c.id, u: ++u })))]; }
   // Tudo que cada um pode usar, com o peso que vai pra divisão. Peça vestida só troca de dono se o jogo já mostrou que vale mais no outro; palpite não basta.
+  // Do mesmo item, a cópia x é igual ou melhor que a y? (letra, refino e faixa)
+  const melhorQue = (x, y, m) => { const fx = faixaDe(x, m), fy = faixaDe(y, m); return x.id === y.id && chave(x) !== chave(y) && idx(x.l) >= idx(y.l) && (x.r || 0) >= (y.r || 0) && !(fx && fy && fx < fy); };
   function opcoes(m, est, preso = new Set()) {
+    const porId = {}; for (const o of est) (porId[o.x.id] ||= new Map()).set(chave(o.x), o.x);
     const nv = Object.fromEntries(m.time.map(c => [c.id, c.nivel])), r = {}; for (const c of m.time) {
-      const t = tiposM(c, m), e = ((m.edit || {})[c.id]) || {}, id0 = ideal(c, m), l = []; for (const o of est) {
-        const meu = o.dono === c.id; if (m.soMeu && o.dono && o.dono !== "bau" && !meu) continue; const mo = t[o.x.id], pino = !!(e.pino || {})[o.x.id]; if ((e.fora || {})[o.x.id]) continue; if (!meu && (pede(o, m, nv[o.dono]) > c.nivel || ((m.nao || {})[c.id] || {})[chave(o.x)] > c.nivel)) continue; if (!meu && !mo && !lend(o.x)) continue; if (!meu && preso.has(o.x)) continue; if (!meu && !pino && m.velho && m.velho.has(chave(o.x))) continue;
-        const q = valor(c, o.x, m), bom = !!mo && (lend(o.x) || bota(o.x) || pino || (e.mais || {})[o.x.id]);
-        l.push({ o, mo, bom, pino, v: q.v, lido: q.lido, forte: !!mo, pos: mo ? id0[bota(o.x) ? "botas" : "itens"].indexOf(o.x.id) + 1 : 99, w: q.v * (bom ? 1 : q.lido ? .99 : .95) * (q.lido ? 1 + .003 * (idx(o.x.l) - 3) : 1 + .02 * (idx(o.x.l) - 3)) * (meu ? 1.02 : 1) + (pino ? 1e6 : 0) + (mo ? 1e-3 * (60 - Math.min(59, id0.itens.indexOf(o.x.id))) : 0) });
+      const t = tiposM(c, m), e = ((m.edit || {})[c.id]) || {}, id0 = ideal(c, m), l = [];
+      // Se uma cópia pior sobe, a melhor sobe pelo menos o mesmo tanto. Um teste antigo não pode fazer a pior passar na frente.
+      const ex0 = (m.exato || {})[c.id] || {}, piores = x => [...porId[x.id].values()].filter(y => melhorQue(x, y, m)), exDe = x => { const a = ex0[chave(x)], b = Math.max(-1e9, ...piores(x).map(y => ex0[chave(y)]).filter(d => d >= 1)); return b >= 1 ? Math.max(a ?? b, b) : a; }, subiu = x => piores(x).some(y => ex0[chave(y)] >= 1); for (const o of est) {
+        const meu = o.dono === c.id; if (m.soMeu && o.dono && o.dono !== "bau" && !meu) continue; const mo = t[o.x.id], ac = !!(e.ac || {})[o.x.id], pino = ac || !!(e.pino || {})[o.x.id]; if ((e.fora || {})[o.x.id]) continue; if (!meu && (pede(o, m, nv[o.dono]) > c.nivel || ((m.nao || {})[c.id] || {})[chave(o.x)] > c.nivel)) continue; if (!meu && !mo && !lend(o.x)) continue; if (!meu && preso.has(o.x)) continue; if (!meu && !pino && m.velho && m.velho.has(chave(o.x)) && !subiu(o.x)) continue; if (!meu && !pino && m.exato && (exDe(o.x) ?? 9) < 1) continue;
+        const fx1 = meu && !pino && !!((m.fixa || {})[c.id] || {})[o.x.id], q = (z => { for (const y of piores(o.x)) { const v = valor(c, y, m).v; if (v > z.v) z = { v, lido: z.lido }; } return z; })(valor(c, o.x, m)), bom = !!mo && (lend(o.x) || bota(o.x) || pino || (e.mais || {})[o.x.id]);
+        l.push({ o, mo, bom, pino: pino || fx1, ac, v: q.v, lido: q.lido, forte: !!mo, pos: mo ? id0[bota(o.x) ? "botas" : "itens"].indexOf(o.x.id) + 1 : 99, w: q.v * (bom ? 1 : q.lido ? .99 : .95) * (q.lido ? 1 + .003 * (idx(o.x.l) - 3) : 1 + .02 * (idx(o.x.l) - 3)) * (meu ? 1.02 : 1) + (pino || fx1 ? 1e6 : 0) + (ac ? 20 * q.v : 0) + (mo ? 1e-3 * (60 - Math.min(59, id0.itens.indexOf(o.x.id))) : 0) });
       }
       r[c.id] = l.sort((a, b) => b.w - a.w || a.o.u - b.o.u);
     } return r;
@@ -61,7 +66,9 @@ const PWL = (() => {
     const preso = new Set(); for (let v = 0; ; v++) { const d = divide1(m, preso); let abriu = false; if (v < 8) for (const c of m.time) for (const t of [false, true]) { const ve = (c.veste || []).filter(x => bota(x) === t), q = d.tem[c.id].filter(y => bota(y.o.x) === t); if (q.length >= ve.length) continue; const y = d.listas[c.id].filter(y => y.o.dono === c.id && bota(y.o.x) === t && !q.includes(y) && !preso.has(y.o.x)).sort((a, b) => b.v - a.v).slice(0, ve.length - q.length); for (const z of y) { preso.add(z.o.x); abriu = true; } } if (!abriu) return d; }
   }
   function divide1(m, preso) {
-    const est = estoque(m), L = opcoes(m, est, preso), ids = m.time.map(c => c.id), so = l => l.reduce((s, y) => s + (y.pino ? y.w - 1e6 : y.w), 0), soma = t => ids.reduce((s, id) => s + so(t[id]), 0), cheio = Object.fromEntries(ids.map(id => [id, so(melhorDivisao([id], L, {})[id]) || 1])), hoje = Object.fromEntries(ids.map(id => [id, so(L[id].filter(y => y.o.dono === id))]));
+    const est = estoque(m), L = opcoes(m, est, preso), ids = m.time.map(c => c.id), so = l => l.reduce((s, y) => s + y.w - (y.pino ? 1e6 : 0) - (y.ac ? 20 * y.v : 0), 0), soma = t => ids.reduce((s, id) => s + so(t[id]), 0), cheio = Object.fromEntries(ids.map(id => [id, so(melhorDivisao([id], L, {})[id]) || 1])), hoje = Object.fromEntries(ids.map(id => [id, so(L[id].filter(y => y.o.dono === id))]));
+    // Com a ordem dela confirmada não tem conta de time: o 1º leva o melhor pra ele, o 2º escolhe do que sobrou, e assim por diante.
+    if (m.prio) { const bom = {}, foi = new Set(); for (const id of [...m.prio.filter(x => ids.includes(x)), ...ids.filter(x => !m.prio.includes(x))]) { bom[id] = melhorDivisao([id], { [id]: L[id].filter(y => !foi.has(y.o.u)) }, {})[id]; for (const y of bom[id]) foi.add(y.o.u); } const com = new Map(); for (const id of ids) for (const y of bom[id]) com.set(y.o, id); return { tem: bom, listas: L, com, est }; }
     // Primeiro o maior do time. Se alguém ficou muito abaixo do que poderia, ou mais fraco que hoje, ele ganha preferência, desde que o time não perca mais de 2%.
     let mult = {}, bom = melhorDivisao(ids, L, mult); const topo = soma(bom), falha = t => ids.reduce((s, id) => { const z = so(t[id]); return s + Math.max(0, .88 - z / cheio[id]) + Math.max(0, .985 - z / (hoje[id] || 1)) * 2; }, 0); let f0 = falha(bom), t = bom;
     for (let v = 0; v < 10 && f0 > 1e-6; v++) { const m2 = { ...mult }; for (const id of ids) { const z = so(t[id]); if (z / cheio[id] < .88 || z < hoje[id] * .985) m2[id] = (m2[id] || 1) * 1.05; } mult = m2; t = melhorDivisao(ids, L, mult); const f = falha(t); if (soma(t) >= topo * .99 && f < f0 - 1e-6) { bom = t; f0 = f; } }
@@ -72,7 +79,7 @@ const PWL = (() => {
     const d = divide(m), r = {}, fim = {}, ide = Object.fromEntries(m.time.map(c => [c.id, ideal(c, m)])); for (const c of m.time) {
       const ve = c.veste || [], quer = d.tem[c.id]; fim[c.id] = quer.map(y => y.o.x); if (!ve.length) continue; const fica = new Set(quer.filter(y => y.o.dono === c.id).map(y => y.o.x)), L = d.listas[c.id], sai = ve.filter(x => !fica.has(x)).map(x => ({ x, w: (L.find(y => y.o.x === x) || { w: 0 }).w, v: valor(c, x, m).v, vai: d.com.has(d.est.find(o => o.x === x)) })).sort((a, b) => b.vai - a.vai || a.w - b.w), vaga = { t: ve.some(bota) ? 0 : 1, l: 6 - ve.filter(x => !bota(x)).length }, ent = quer.filter(y => y.o.dono !== c.id).sort((a, b) => bota(a.o.x) - bota(b.o.x) || b.w - a.w); if (!ent.length) continue;
       const casa = new Map(); for (const y of ent) { const i = sai.findIndex(z => z.x.id === y.o.x.id); if (i >= 0) casa.set(y, sai.splice(i, 1)[0]); } for (const y of ent) { if (casa.has(y)) continue; const t = bota(y.o.x) ? "t" : "l"; if (vaga[t] > 0) { vaga[t]--; continue; } const i = sai.findIndex(z => bota(z.x) === bota(y.o.x)); if (i >= 0) casa.set(y, sai.splice(i, 1)[0]); }
-      r[c.id] = ent.map(y => { const s = casa.get(y); return { k: chave(y.o.x), x: y.o.x, sai: s && s.x, dif: y.v - (s ? s.v : 0), med: y.lido, de: y.o.dono || "moch", pos: y.pos, mo: y.mo || [], pino: y.pino, bom: y.bom }; });
+      r[c.id] = ent.map(y => { const s = casa.get(y); return { k: chave(y.o.x), x: y.o.x, sai: s && s.x, dif: y.v - (s ? s.v : 0), med: y.lido, de: y.o.dono || "moch", pos: y.pos, mo: y.mo || [], pino: y.pino, ac: y.ac, bom: y.bom }; });
     } return { trocas: r, fim, listas: d.listas, tem: d.tem, com: d.com, est: d.est, ideal: ide };
   }
   // Aprende com o que o jogo mostrou. lido: { chave: { dif, lugar } }: quanto muda o Poder e no lugar de quem. Sem o lugar, a comparação é com o mais fraco do corpo; em espaço vazio, é o valor cheio.
@@ -85,5 +92,5 @@ const PWL = (() => {
     const q = pts.filter(p => Math.abs(p.g) > .03 && p.d / p.g > 0).map(p => p.d / p.g).sort((a, b) => a - b); let s = q.length >= 3 ? q[q.length >> 1] : s0; s = Math.max(s0 * .4, Math.min(s0 * 2.5, s || s0));
     for (const p of pts) med[p.k] = { v: Math.max(1, Math.round((p.a ? f(p.a) * s : 0) + p.d)), n: c.nivel }; return { cal: s, med };
   }
-  return { encaixe, nota, valor, faixaDe, tipos: tiposM, ideal, estoque, opcoes, divide, monta, aprende, pede, bota, lend };
+  return { melhorQue, encaixe, nota, valor, faixaDe, tipos: tiposM, ideal, estoque, opcoes, divide, monta, aprende, pede, bota, lend };
 })();
