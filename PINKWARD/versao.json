@@ -1,5 +1,5 @@
 {
- "v": "9.4",
+ "v": "9.5",
  "f": {
   "dados.js": "09cfefd8ae2ed055bfe365d704e31390fc112f986d8a7259837c62a0b6fb16d8",
   "icones/128.png": "f5d705640ba9fbdeb7405b089b6f2b748daa2869320e2dfc474b7e0eeccc3f99",
@@ -10,9 +10,9 @@
   "pw-contas.js": "142e3ee683c2be7dd0a25161efa19a7700559b73db7869c2d64fc3f0cc056743",
   "pw-lista.js": "51ec1f56818ff29270f77c0b0765b384d577d4f3134c1318ee2bdba159b4dba3",
   "pw-marca.js": "e5fd0c5ac81322acf80fd7d40f0e38ac6ea92c615f596f23f0229c9c56bb4d7a",
-  "pw-painel.js": "0c59cbc4db38be7c9771e962e0b450b050b21e69879bb8f2bde97e2f8afd5add",
+  "pw-painel.js": "fe1ebed84a5fb2fc5b247ba0a3262d7e6c7989bc56c268ebcf2eb5d55f4d2b09",
   "pw-teclas.js": "6e30208e4a35ed0f19f43e25dd6daa1633ff0f783ca071db2adad4b98ba83cf6",
   "pw-treino.js": "3f7a0fbe80a7937aa1af3a8f34c50f08928c12e3fa18b934dab1836954721c21",
-  "sw.js": "bdb62b58ec069ed89d3338753a88e27db0f3453459d33d0d176a02fdec37dae8"
+  "sw.js": "5018836ad38af828043ffd307390abeda23d64ddef9933bf286620a96b0d5125"
  }
 }

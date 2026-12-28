@@ -23,7 +23,7 @@ async function inteira(v) { for (const [f, h] of Object.entries(v.f || {})) { co
 let vendoV = false; async function atualizar() {
   if (vendoV) return; vendoV = true; try {
     const v = await (await daPasta("versao.json")).json(), eu = chrome.runtime.getManifest().version; if (!v || !v.v || !v.f || v.v === eu || !await inteira(v)) return;
-    for (const a of await abas()) if (await chrome.tabs.sendMessage(a.id, { t: "ocupada" }).catch(() => false)) return; // trabalhando ou com ela mexendo: fica pra depois
+    for (const a of await abas()) if (await chrome.tabs.sendMessage(a.id, { t: "ocupada" }).catch(() => false)) { chrome.tabs.sendMessage(a.id, { t: "espera1", v: v.v }).catch(() => { }); return; } // trabalhando ou com ela mexendo: fica pra depois
     await chrome.storage.local.set({ pwNova: { de: eu, para: v.v, em: Date.now() } }); chrome.runtime.reload();
   } catch { } finally { vendoV = false; }
 }
