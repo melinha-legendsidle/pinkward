@@ -7,9 +7,10 @@ Sabe quando você abre a mochila, tem dez lendários lá dentro e você não faz
 
 Eu sou coach de League of Legends, e queria um coach pro [Legends Idle](https://legendsidle.lol/) também. Alguém que olhasse o time e falasse "esse item é melhor pra Irelia, e o Galio tá na zona errada". O nome vem da sentinela rosa do LoL, por isso ela é um olho no topo da tela.
 
-É uma extensão de Chrome, é de graça e NÃO pede senha.
+É uma extensão pra Chrome e Firefox, é de graça e NÃO pede senha.
 
-## [⬇️ BAIXAR A PINKWARD](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD.zip)
+## [⬇️ BAIXAR PRO CHROME](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD.zip)
+## [🦊 BAIXAR PRO FIREFOX](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD-FIREFOX.zip)
 
 ## 🛡️ Montar build com um clique
 
@@ -73,22 +74,37 @@ Seu time, o Poder, a nota e o que mudou na semana, numa imagem pronta pra baixar
 
 ---
 
-## Como instalar
+## Como instalar no Chrome
 
 1. [**BAIXA AQUI**](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD.zip) e extrai numa pasta que você não vai apagar.
 2. Abre `chrome://extensions` e liga o **Modo do desenvolvedor**. Deixa ligado.
 3. Clica em **Carregar sem compactação** e escolhe a pasta **PINKWARD**.
 4. Abre o Legends Idle e aperta F5. O olho rosa aparece no topo.
 
+## 🦊 Como instalar no Firefox
+
+1. [**BAIXA AQUI**](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD-FIREFOX.zip). NÃO precisa extrair.
+2. Cola isto na barra de endereço e aperta Enter: `about:debugging#/runtime/this-firefox`
+3. Clica em **Carregar extensão temporária** e escolhe o arquivo **PINKWARD-FIREFOX.zip**.
+4. Abre o Legends Idle e aperta F5. O olho rosa aparece no topo.
+
+**Fechou o Firefox? Ela sai.** O Firefox só deixa fixo o que passou pela Mozilla, então quando abrir de novo você repete do passo 2 ao 4. Suas regras continuam salvas.
+
+**O olho não apareceu?** Abre `about:addons`, clica na PINKWARD, vai em **Permissões** e libera o legendsidle.lol.
+
+Precisa do Firefox 128 ou mais novo, no computador.
+
 ## Como atualizar
 
-Baixa o ZIP de novo e troca os arquivos da pasta pelos novos. Ela se recarrega sozinha, e suas regras continuam. Quem usa o GitHub Desktop só clica em **Pull origin**.
+No Firefox, baixa o ZIP novo e carrega ele no lugar do antigo.
+
+No Chrome, baixa o ZIP de novo e troca os arquivos da pasta pelos novos. Ela se recarrega sozinha, e suas regras continuam. Quem usa o GitHub Desktop só clica em **Pull origin**.
 
 Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.0 é a mais nova.
 
 ## Bom saber
 
-- Só funciona no computador, no Chrome.
+- Só funciona no computador, no Chrome ou no Firefox.
 - A correção de zona de XP já vem LIGADA. Quer escolher na mão? Desliga em Regras.
 - Ela clica no jogo por você, e o que ela lê fica no seu computador.
 - Quem fez fui eu, não a equipe do Legends Idle.
