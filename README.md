@@ -1,54 +1,101 @@
-# PINKWARD
+# 👁️ PINKWARD
+### Um coach pro seu Legends Idle
 
-A minha extensão de Chrome pro [Legends Idle](https://legendsidle.lol/). Versão 9.9, BETA. Gratuita pra todo mundo.
+A PINKWARD saiu da beta. **Essa é a versão oficial!**
 
-Ela olha seu time, sua mochila e seu baú, e fala o que vale fazer agora.
+Sabe quando você abre a mochila, tem dez lendários lá dentro e você não faz ideia do que fazer com eles? Foi por isso que eu fiz ela.
 
-## Entra no Hospício da Mel
+Eu sou coach de League of Legends, e queria um coach pro [Legends Idle](https://legendsidle.lol/) também. Alguém que olhasse o time e falasse "esse item é melhor pra Irelia, e o Galio tá na zona errada". O nome vem da sentinela rosa do LoL, por isso ela é um olho no topo da tela.
 
-Joga Legends Idle? Então vem pro Hospício. É o meu clã, mas o Discord é aberto pra TODO MUNDO que joga: tem build, mercado, dicas, gente pra tirar dúvida, e é lá que saem os avisos da PINKWARD.
+É uma extensão de Chrome, é de graça e NÃO pede senha.
 
-[![ENTRAR NO HOSPÍCIO](https://img.shields.io/badge/ENTRAR_NO_HOSP%C3%8DCIO-ff2e8e?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/hFtCZCgKud)
+## [⬇️ BAIXAR A PINKWARD](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD.zip)
 
-## O que ela faz
+## 🛡️ Montar build com um clique
 
-- **Build:** confere baú, mochila e corpo. O conjunto da wiki entra primeiro, mesmo perdendo até 100 de Poder por item (5% no total). Passou disso, o Poder ganha. No resto, só troca se o Poder subir. Item de faixa velha perde a vaga pra um de faixa maior que dê mais Poder. Item de dano ao acertar ganha um extra pelo que a árvore, a Guinsoo e o Runaan repetem dele (no máximo 100 por item). Item central do caminho só sai por mais de 160 de Poder, e item que evolui conta como peça do conjunto. Se não gostar do resultado, o botão **Desfazer** volta a build anterior. Você pode arrastar seus campeões pra pôr em ordem, do 1 ao 4: o 1º escolhe item primeiro. Com a ordem ligada, o de baixo pode ceder até 3% do Poder dele.
-- **XP:** vê no Mapa do jogo onde cada campeão ganha mais XP e manda ele pra lá. Dá pra desligar. Também dá pra escolher um item que falta, e ela manda caçar onde ele cai.
-- **Lista de prioridade:** os itens de cada campeão, do melhor pro menos importante.
-- **Árvore e skills:** gasta os pontos sozinha, seguindo o caminho de cada campeão. Dá pra desligar. Dá pra simular outra árvore sem gastar nada.
-- **Mochila:** o que vestir, juntar, derreter e guardar. Lendário ela NUNCA derrete sozinha: só se você marcar o item e confirmar.
-- **Calls:** o que fazer agora, o resumo de quando você volta e a lista de antes de dormir.
-- **Mercado:** PAUSADO. Por enquanto ela não faz nada no Mercado, até o jogo anunciar o que pode.
+Ela olha o baú, a mochila e o que cada campeão tá vestindo, testa no próprio jogo e deixa o melhor em cada um. O conjunto da wiki tem preferência, mas se ele custar Poder demais, vai o item mais forte.
+
+Você coloca seus campeões em ordem, do 1 ao 4, e o primeiro escolhe item antes dos outros. Não gostou do resultado? Clica em Desfazer.
+
+<p align="center"><img src="imagens/build.png" width="440" alt="A build da Irelia na PINKWARD, com o campeão no meio e os itens em volta"></p>
+
+## 💯 Sua build tem nota
+
+É a nota geral da sua build, de 0 a 100, comparada com a melhor build possível. A conta usa o Poder do próprio jogo e os conjuntos da wiki, e é igual pra todo mundo.
+
+O 100 é a build perfeita de final de jogo, com tudo SSS +10. Então não se assusta se a sua der 30, É NORMAL.
+
+## 🏆 Tier list
+
+Todos os itens do jogo, do ROUBADO ao LIXO. Dá pra ver no geral ou pra um campeão só. Passa o mouse em qualquer item e aparece quanto você ganharia ou perderia trocando.
+
+<p align="center"><img src="imagens/tierlist.png" width="440" alt="A tier list da PINKWARD"></p>
+
+## 👥 O clã inteiro numa tela
+
+Quem tá online, quem subiu hoje, e a build de cada pessoa com itens e nota. Ninguém precisa mandar código. Se alguém usa o mesmo campeão que você, dá pra comparar as duas.
+
+E tem o **Quem precisa disso?**. Sobrou um lendário? Ela fala pra quem do clã ele falta, e você copia o recado já pronto.
+
+<p align="center"><img src="imagens/cla.png" width="440" alt="As builds do clã, com a nota de cada pessoa"></p>
+
+## ⬆️ Todo mundo na zona certa
+
+Ela vê no Mapa onde cada campeão ganha mais XP e manda ele pra lá. Trocou de zona na mão? Ela não mexe por 1 hora. Quer deixar alguém farmando item? "Deixar quieto" e pronto.
+
+Se você tá atrás de um item específico, escolhe ele e ela manda o campeão caçar onde cai.
+
+## 📣 O que fazer agora
+
+A primeira aba mostra o que precisa de você: campeão parado, poção acabando, mochila enchendo, item bom que caiu. O mais urgente fica em cima.
+
+Voltou depois de um tempo? Ela conta o que aconteceu. Vai dormir? Fala quantas horas vai ficar fora, e ela confere se dá pra deixar farmando.
+
+## 🎯 Review e metas
+
+No fim do dia dá pra ver quanto cada um caçou, quanto tempo ficou parado e quanto XP você perdeu com isso.
+
+Dá pra criar meta também, tipo "quero a Zeri no 150". Ela calcula mais ou menos quando chega e o que fazer até lá.
+
+## 🎒 Mochila sem susto
+
+Ela separa o que vestir, juntar, guardar e derreter. Lendário ela NUNCA derrete sozinha, só se você marcar e confirmar. De S pra cima, nem assim.
+
+## 🌳 Árvore e prioridades
+
+Cada campeão tem uma lista de itens, do melhor pro menos importante, e você pode mudar. Ela também mostra o próximo talento e simula outra árvore antes de você gastar ouro.
+
+Quer que ela gaste os pontos sozinha? Liga em Regras. Vem DESLIGADO.
+
+## 🖼️ Um card pra postar
+
+Seu time, o Poder, a nota e o que mudou na semana, numa imagem pronta pra baixar.
+
+---
 
 ## Como instalar
 
-Só no computador, no Google Chrome.
-
-> **AVISO RÁPIDO:** você só precisa baixar o GitHub Desktop se quiser atualização AUTOMÁTICA. Não quer? Vai pelo ZIP e pronto.
-
-**1. Baixa a PINKWARD**, de um destes dois jeitos:
-
-- **Sem GitHub Desktop:** [BAIXA O ZIP AQUI](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD.zip) e extrai numa pasta que você não vai apagar.
-- **Com atualização AUTOMÁTICA:** instala o [GitHub Desktop](https://desktop.github.com/) e aqui nesta página clica em **Code** > **Open with GitHub Desktop** > **Clone**.
-
-**2. Liga o Modo do desenvolvedor.** No Chrome, abre `chrome://extensions` e liga o botão no canto de cima. DEIXA LIGADO, sem ele a PINKWARD para.
-
-**3. Clica em Carregar sem compactação** e escolhe a pasta **PINKWARD** (a que tem o arquivo `manifest.json` dentro).
-
-**4. Abre o Legends Idle e aperta F5.** O olho rosa aparece no topo.
+1. [**BAIXA AQUI**](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD.zip) e extrai numa pasta que você não vai apagar.
+2. Abre `chrome://extensions` e liga o **Modo do desenvolvedor**. Deixa ligado.
+3. Clica em **Carregar sem compactação** e escolhe a pasta **PINKWARD**.
+4. Abre o Legends Idle e aperta F5. O olho rosa aparece no topo.
 
 ## Como atualizar
 
-- **Com o GitHub Desktop:** abre ele e clica em **Pull origin**. A PINKWARD troca de versão e se recarrega sozinha.
-- **Pelo ZIP:** baixa de novo no mesmo link e troca os arquivos da pasta pelos novos. Todas as versões ficam em [Releases](https://github.com/melinha-legendsidle/pinkward/releases).
+Baixa o ZIP de novo e troca os arquivos da pasta pelos novos. Ela se recarrega sozinha, e suas regras continuam. Quem usa o GitHub Desktop só clica em **Pull origin**.
 
-## Antes de usar
+Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.0 é a mais nova.
 
-- **Corrigir a zona de XP já vem LIGADO.** Ela muda o campeão de zona sozinha quando você está uns segundos sem mexer. Quer farmar item numa zona? Clica em **Deixar quieto** nele, na aba **XP**.
-- **Upar skill sozinha já vem LIGADA.** Ponto confirmado só volta redistribuindo a árvore, e isso custa ouro. Não quer? Desliga em **Regras**.
-- Ela clica no jogo por você e não é oficial do Legends Idle. O jogo pode ter regra sobre isso, então usa por sua conta e risco.
-- Ela NÃO pede senha.
+## Bom saber
 
-## Deu erro?
+- Só funciona no computador, no Chrome.
+- A correção de zona de XP já vem LIGADA. Quer escolher na mão? Desliga em Regras.
+- Ela clica no jogo por você, e o que ela lê fica no seu computador.
+- Quem fez fui eu, não a equipe do Legends Idle.
+- ⏸️ A parte do Mercado está pausada por enquanto.
 
-É BETA, então pode ter bug. Vai em **Regras** > **Copiar o diário**, cola no canal **dúvidas** do [Discord do Hospício](https://discord.gg/hFtCZCgKud) e conta o que aconteceu.
+## Achou um erro ou tem uma ideia?
+
+O Discord do Hospício da Mel é aberto pra TODO MUNDO que joga.
+
+[![ENTRAR NO HOSPÍCIO](https://img.shields.io/badge/ENTRAR_NO_HOSP%C3%8DCIO-ff2e8e?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/hFtCZCgKud)
