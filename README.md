@@ -1,6 +1,6 @@
 # PINKWARD
 
-A minha extensão de Chrome pro [Legends Idle](https://legendsidle.lol/). Versão 9.6, BETA. Gratuita pra todo mundo.
+A minha extensão de Chrome pro [Legends Idle](https://legendsidle.lol/). Versão 9.9, BETA. Gratuita pra todo mundo.
 
 Ela olha seu time, sua mochila e seu baú, e fala o que vale fazer agora.
 
@@ -12,11 +12,12 @@ Joga Legends Idle? Então vem pro Hospício. É o meu clã, mas o Discord é abe
 
 ## O que ela faz
 
-- **Build:** confere baú, mochila e corpo. O conjunto da wiki entra primeiro, mesmo perdendo até 100 de Poder por item (5% no total). Passou disso, o Poder ganha. No resto, só troca se o Poder subir. Item de faixa velha perde a vaga pra um de faixa maior que dê mais Poder. Item de dano ao acertar ganha um extra pelo que a árvore, a Guinsoo e o Runaan repetem dele (no máximo 100 por item). Você pode arrastar seus campeões pra pôr em ordem, do 1 ao 4: o 1º escolhe item primeiro. Com a ordem ligada, o de baixo pode ceder até 3% do Poder dele.
-- **XP:** vê no Mapa do jogo onde cada campeão ganha mais XP e manda ele pra lá. Dá pra desligar.
+- **Build:** confere baú, mochila e corpo. O conjunto da wiki entra primeiro, mesmo perdendo até 100 de Poder por item (5% no total). Passou disso, o Poder ganha. No resto, só troca se o Poder subir. Item de faixa velha perde a vaga pra um de faixa maior que dê mais Poder. Item de dano ao acertar ganha um extra pelo que a árvore, a Guinsoo e o Runaan repetem dele (no máximo 100 por item). Item central do caminho só sai por mais de 160 de Poder, e item que evolui conta como peça do conjunto. Se não gostar do resultado, o botão **Desfazer** volta a build anterior. Você pode arrastar seus campeões pra pôr em ordem, do 1 ao 4: o 1º escolhe item primeiro. Com a ordem ligada, o de baixo pode ceder até 3% do Poder dele.
+- **XP:** vê no Mapa do jogo onde cada campeão ganha mais XP e manda ele pra lá. Dá pra desligar. Também dá pra escolher um item que falta, e ela manda caçar onde ele cai.
 - **Lista de prioridade:** os itens de cada campeão, do melhor pro menos importante.
-- **Árvore e skills:** gasta os pontos sozinha, seguindo o caminho de cada campeão. Dá pra desligar.
+- **Árvore e skills:** gasta os pontos sozinha, seguindo o caminho de cada campeão. Dá pra desligar. Dá pra simular outra árvore sem gastar nada.
 - **Mochila:** o que vestir, juntar, derreter e guardar. Lendário ela NUNCA derrete sozinha: só se você marcar o item e confirmar.
+- **Calls:** o que fazer agora, o resumo de quando você volta e a lista de antes de dormir.
 - **Mercado:** PAUSADO. Por enquanto ela não faz nada no Mercado, até o jogo anunciar o que pode.
 
 ## Como instalar
