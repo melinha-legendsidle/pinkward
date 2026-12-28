@@ -33,7 +33,7 @@ const PWL = (() => {
   // A escala de Poder de cada um: a do time inteiro, ajustada pelo nível, com só um pouco de folga por campeão. Assim um palpite nunca faz item trocar de dono à toa.
   const nivelE = n => 20 + Math.max(1, n) * 2.2; function escala(c, m) { const q = m.time.filter(y => (m.cal || {})[y.id]).map(y => m.cal[y.id] / nivelE(y.nivel)).sort((a, b) => a - b), g = q.length ? q[q.length >> 1] : 1, eu = (m.cal || {})[c.id]; return nivelE(c.nivel) * (eu ? Math.max(g * .92, Math.min(g * 1.08, eu / nivelE(c.nivel))) : g); }
   // Poder do item nesse campeão: o que o jogo já mostrou, ou a força na mesma escala.
-  function valor(c, x, m) { const z = m.pod && m.pod(c.id, chave(x)); if (z !== undefined) return { v: z, lido: true }; const q = ((m.med || {})[c.id] || {})[chave(x)]; if (q && Math.abs(q.n - c.nivel) <= 15) return { v: q.v, lido: true }; const p = ((m.piso || {})[c.id] || {})[chave(x)], v = nota(c, x, m) * escala(c, m); return { v: p && Math.abs(p[1] - c.nivel) <= 15 ? Math.max(v, p[0]) : v, lido: false }; }
+  function valor(c, x, m) { const z = m.pod && m.pod(c.id, chave(x)); if (z !== undefined) return { v: z, lido: true }; const ex = m.fk ? m.fk(c.id, chave(x)) : 0, q = ((m.med || {})[c.id] || {})[chave(x)]; if (q && Math.abs(q.n - c.nivel) <= 15) return { v: q.v + ex, lido: true }; const p = ((m.piso || {})[c.id] || {})[chave(x)], v = nota(c, x, m) * escala(c, m); return { v: (p && Math.abs(p[1] - c.nivel) <= 15 ? Math.max(v, p[0]) : v) + ex, lido: false }; }
   // Nível que o item pede. Sem saber a faixa: quem veste já provou que pode, e no baú vale o nível de quem estava em foco quando eu olhei.
   const DEG = [500, 450, 400, 350, 300, 250, 200, 150, 100, 50, 20, 1], pede = (o, m, donoNv) => { const f = Math.max(o.x.min || 0, faixaDe(o.x, m)); if (f) return f; if (o.dono && o.dono !== "bau") return donoNv >= 50 ? 50 : 1; return o.x.ate ? DEG.find(n => n <= o.x.ate) : 0; };
   /* ---- estoque único: baú, mochila e o corpo dos quatro ---- */
@@ -94,4 +94,40 @@ const PWL = (() => {
     for (const p of pts) med[p.k] = { v: Math.max(1, Math.round((p.a ? f(p.a) * s : 0) + p.d)), n: c.nivel }; return { cal: s, med };
   }
   return { melhorQue, encaixe, nota, valor, faixaDe, tipos: tiposM, ideal, estoque, opcoes, divide, monta, aprende, pede, bota, lend };
+})();
+const PWA = (() => {
+  const { I, C } = PW;
+  /* ---------- Dano ao acertar ----------
+     O Poder do jogo já conta o efeito de cada lendário sozinho. Não conta o que REPETE esse efeito: talentos da árvore, o golpe fantasma da Guinsoo e as flechas do Runaan. Aqui sai quanto isso vale, em Poder.
+     Dano por contato de cada item (wiki), como o jogo descreve. p: só vale no golpe principal. */
+  const CONTATO = { "guinsoos-rageblade": [77], "wits-end": [83], "terminus": [77, .1, .1, 1], "kraken-slayer": [92, 0, 0, 1], "blade-of-the-ruined-king": [90], "madreds-bloodrazor": [150], "nashors-tooth": [28, 0, .15], "malady": [17, 0, .1], "reapers-toll": [40], "darksteel-talons": [60], "titanic-hydra": [60], "statikk-shiv": [15], "ravenous-hydra": [0, .2], "profane-hydra": [0, .2], "stridebreaker": [0, .2] };
+  // [ataques, itens] por campeão (wiki, fórmulas/dano). Quanto 1 de dano ao acertar vale em Poder foi medido no que o jogo mostra.
+  const FORTE = new Set(["draven", "ezreal", "twitch", "yasuo", "yone", "zeri"]), METADE = new Set(["darius", "garen", "irelia", "katarina", "sion"]), LONGE = new Set(["ahri", "aurelion-sol", "draven", "ezreal", "lulu", "lux", "twitch", "zeri"]), LEVA = { ezreal: .5, irelia: .5, yasuo: .5, yone: .5, katarina: .3 };
+  const RITMO = { ataque: 1.1, Q: .3, W: .12, E: .15, R: .02 }, porPoder = (id, n) => (FORTE.has(id) ? .5 : METADE.has(id) ? .75 : 1.5) * (20 + 2.2 * Math.max(1, n)) / 229;
+  const num = s => +String(s).replace(",", ".");
+  // Quantos contatos a mais por segundo um talento dá, no nível máximo dele.
+  function repete(id, t) {
+    let r = 0; const q = { ...RITMO, Q: LEVA[id] && id !== "katarina" ? .5 : RITMO.Q }, soma = q.Q + q.W + q.E + q.R; for (const m of t[5].matchAll(/aplica ([\d,]+)% dos efeitos ao contato dos itens/g)) {
+      const antes = t[5].slice(0, m.index), ini = Math.max(antes.lastIndexOf(". "), -2) + 2, fimF = t[5].indexOf(". ", m.index), frase = t[5].slice(ini, fimF < 0 ? undefined : fimF), dep = t[5].slice(m.index + m[0].length).split(";")[0].split(". ")[0], resto = t[5].slice(fimF < 0 ? 1e9 : fimF + 2), g = frase.split(":")[0]; let f = /ataque básico acerta/.test(g) ? q.ataque : /^A cada ([\d,]+) s/.test(g) ? 1 / num(/^A cada ([\d,]+) s/.exec(g)[1]) : /sofrer um golpe/.test(g) ? .6 : /habilidade acerta|usar uma habilidade/.test(g) ? soma : /(?:Quando|Ao usar|Ao abater com) ([QWER])\b/.test(g) ? q[/(?:Quando|Ao usar|Ao abater com) ([QWER])\b/.exec(g)[1]] : /abater/.test(g) ? .4 : .3;
+      const n = /uma vez a cada (\d+)\)/.exec(g); if (n) f /= +n[1]; const mc = /o alvo tem (\d+) marcas/.exec(g); if (mc) f /= +mc[1]; else if (/, se /.test(g)) f *= .5; const vz = /(\d+) vezes/.exec(dep); if (vz) f *= +vz[1];
+      const rc = /^(?:Recarga|No mesmo monstro, uma vez a cada):? ([\d,]+) s/.exec(resto); if (rc) f = Math.min(f, 1 / num(rc[1]));
+      const al = dep + (/tudo (em|nos)/.test(frase) ? frase.slice(frase.indexOf("tudo ")) : ""), mais = /em mais (\d+) monstro/.exec(al), nos = /nos (\d+) monstros/.exec(al), k = mais ? .5 * mais[1] : nos ? 1 + .5 * (nos[1] - 1) : /em volta|linha|leque/.test(al) ? 1.5 : 1; r += num(m[1]) / 100 * f * k;
+    } return r;
+  }
+  // rep: quanto a árvore repete de cada contato (0,3 = 30% a mais). ap e ad: os da build dele.
+  function contato(id, arv, veste) {
+    const base = RITMO.ataque + (LEVA[id] || 0); let r = 0, bonus = 0; for (const p of C[id].p) for (const t of p.t) { const n = (arv || {})[t[0]] || 0; if (!n) continue; const k = Math.min(1, n / t[3]); r += repete(id, t) * k; const b = /Dano com efeitos de itens \+([\d,]+)%/.exec(t[5]); if (b) bonus += num(b[1]) / 100 * k; }
+    const m = Object.fromEntries(C[id].p.flatMap(p => p.t).map(t => [t[0], t])); for (const c of C[id].c || []) if (c[1].every(k => m[k] && ((arv || {})[k] || 0) >= m[k][3])) r += repete(id, ["", "", "", 1, "", c[2]]);
+    const at = n => (veste || []).reduce((s, x) => s + I[x.id][4].reduce((a, y) => a + (y.startsWith(n + " +") ? +y.slice(n.length + 2).replace(/\./g, "") : 0), 0), 0), us = new Set((veste || []).map(x => x.id));
+    return { rep: Math.min(1.5, (1 + r / base) * (1 + bonus) - 1), ad: at("Dano de ataque"), ap: at("Poder de habilidade"), us: [...us].filter(k => CONTATO[k]).sort(), gui: us.has("guinsoos-rageblade"), run: LONGE.has(id) && us.has("runaans-hurricane"), longe: LONGE.has(id) };
+  }
+  const DE_LONGE = { "titanic-hydra": .5, "ravenous-hydra": .5, "profane-hydra": .5, "stridebreaker": .5, "blade-of-the-ruined-king": .67, "kraken-slayer": .8, "reapers-toll": .7, "darksteel-talons": .5 }, dano1 = (k, z) => { const q = CONTATO[k]; return q ? (q[0] + (q[1] || 0) * z.ad + (q[2] || 0) * z.ap) * (z.longe && DE_LONGE[k] || 1) : 0; }, FANT = .8 / 3, FLECHA = .7;
+  // Poder que o item vale a mais nesse campeão, além do que o jogo mostra.
+  function aoAcertar(id, n, k, z) {
+    if (!z) return 0; const v = porPoder(id, n), base = RITMO.ataque + (LEVA[id] || 0), g = FANT * RITMO.ataque / base, fl = FLECHA * RITMO.ataque / base, h = dano1(k, z), pr = (CONTATO[k] || [])[3];
+    let e = h * z.rep; if (z.gui && k !== "guinsoos-rageblade") e += h * g; if (z.run && k !== "runaans-hurricane" && !pr) e += h * fl;
+    if (k === "guinsoos-rageblade") e += z.us.reduce((s, y) => s + (y === k ? 0 : dano1(y, z)), 0) * g; if (k === "runaans-hurricane" && z.longe) e += z.us.reduce((s, y) => s + ((CONTATO[y] || [])[3] ? 0 : dano1(y, z)), 0) * fl;
+    return Math.round(e * v);
+  }
+  return { contato, aoAcertar, CONTATO };
 })();
