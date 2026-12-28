@@ -39,7 +39,8 @@ const PW = (() => {
     const f = /\/items\/([a-z0-9-]+)\./.exec(src || ""), id = f && I[f[1]] ? f[1] : PORNOME[norm(m[1])]; if (!id) return null; const r = m[3];
     return { id, l: m[2], r: Math.min(10, +(/, \+(\d+)/.exec(r) || [0, 0])[1]), min: +(/Precisa do nível (\d+)/i.exec(r) || [0, 0])[1], tr: /trancado/i.test(r) };
   }
-  const chaveI = x => x.id + "|" + x.l + "|" + x.r, nomeI = x => `${I[x.id][0]} ${x.l}${x.r ? " +" + x.r : ""}`, daChave = k => { const [id, l, r] = k.split("|"); return { id, l, r: +r }; };
+  // cp: a faixa da cópia, só quando há outra igual por fora em faixa diferente.
+  const chaveI = x => x.id + "|" + x.l + "|" + x.r + (x.cp ? "|" + x.cp : ""), nomeI = x => `${I[x.id][0]} ${x.l}${x.r ? " +" + x.r : ""}${x.cp ? ` (faixa ${x.cp})` : ""}`, daChave = k => { const [id, l, r, cp] = k.split("|"); return cp ? { id, l, r: +r, cp: +cp } : { id, l, r: +r }; };
   const FAIXAS = [1, 20, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500];
   const forcaDaFaixa = (f, n) => { const i = FAIXAS.indexOf(f), fim = i >= 0 && i < FAIXAS.length - 1 ? FAIXAS[i + 1] : f + 50; return n <= fim ? 1 : 1 / (1 + .12 * (n - fim) / 50); };
   const forca = (l, r) => PESO[l] * (1 + GANHO[r || 0] / 100);
