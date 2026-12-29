@@ -1,9 +1,9 @@
 {
- "chrome": "1.2",
- "firefox": "1.2",
+ "chrome": "1.2.1",
+ "firefox": "1.2.1",
  "novo": {
-  "pt": "O jogo mudou a dica dos itens e o Montar build foi corrigido. E agora ela diz o que vale refinar, e até quanto.",
-  "en": "The game changed its item tooltips, so builds were fixed. It also tells you what to refine, and how far.",
-  "es": "El juego cambió la información de los objetos y las builds se corrigieron. Además te dice qué refinar y hasta cuánto."
+  "pt": "O Sion não sai mais da caçada pra ir à base, porque ele acumula passiva. Vai o menor nível do 50 pra cima e, se não tiver, o menor do time.",
+  "en": "Sion no longer leaves the hunt to go to base, since he stacks his passive. The lowest level 50+ goes or, if there is none, the lowest on the team.",
+  "es": "Sion ya no deja la caza para ir a la base, porque acumula su pasiva. Va el de menor nivel desde el 50 y, si no hay, el menor del equipo."
  }
 }
