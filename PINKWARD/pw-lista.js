@@ -17,11 +17,11 @@ const PWL = (() => {
   /* ---- a lista pela wiki: { item: [motivos] } ---- */
   function tipos(c, m) {
     const e = ((m.edit || {})[c.id]) || {}, r = {}, poe = (k, t, txt) => { if (I[k] && (lend({ id: k }) || bota({ id: k }) || t === "pino" || t === "voce")) (r[k] ||= []).push({ t, txt }); }, P = C[c.id].p[c.p];
-    for (const k in e.pino || {}) poe(k, "pino", "você fixou"); for (const k in e.ac || {}) poe(k, "pino", "prioridade da Irelia, ao acertar"); for (const k in e.mais || {}) poe(k, "voce", "você pôs na lista"); for (const k of P.s) poe(k, "conj", `conjunto do caminho ${P.n}`);
-    C[c.id].p.forEach((q, j) => { for (const t of q.t) for (const k of t[7]) { const tem = (c.arv || {})[t[0]] > 0; if (tem || j === c.p) poe(k, tem ? "arv" : "arv2", tem ? `combina com ${t[1]}, que já está na árvore` : `vai combinar com ${t[1]}`); } });
-    C[c.id].p.forEach(q => { if (q !== P) for (const k of q.s) if (r[k] || serve(c.id, c.p, k)) poe(k, "cam", `conjunto do caminho ${q.n}`); });
-    for (const k in I) if (lend({ id: k }) && !r[k]) { const f = I[k][2].split(", ").find(x => x && C[c.id].f.includes(x)); if (f && serve(c.id, c.p, k)) poe(k, "fam", `família ${f}, que é ${PW.ge(c.id, "dele")}`); }
-    if (Object.keys(r).some(k => bota({ id: k }))) for (const k in I) if (bota({ id: k }) && !r[k] && serve(c.id, c.p, k)) poe(k, "fam", "bota que serve " + PW.ge(c.id, "nele"));
+    for (const k in e.pino || {}) poe(k, "pino", "você fixou"); for (const k in e.ac || {}) poe(k, "pino", "prioridade da Irelia, ao acertar"); for (const k in e.mais || {}) poe(k, "voce", "você pôs na lista"); for (const k of P.s) poe(k, "conj", Lx`conjunto do caminho ${P.n}`);
+    C[c.id].p.forEach((q, j) => { for (const t of q.t) for (const k of t[7]) { const tem = (c.arv || {})[t[0]] > 0; if (tem || j === c.p) poe(k, tem ? "arv" : "arv2", tem ? Lx`combina com ${t[1]}, que já está na árvore` : Lx`vai combinar com ${t[1]}`); } });
+    C[c.id].p.forEach(q => { if (q !== P) for (const k of q.s) if (r[k] || serve(c.id, c.p, k)) poe(k, "cam", Lx`conjunto do caminho ${q.n}`); });
+    for (const k in I) if (lend({ id: k }) && !r[k]) { const f = I[k][2].split(", ").find(x => x && C[c.id].f.includes(x)); if (f && serve(c.id, c.p, k)) poe(k, "fam", Lx`família ${f}, que é ${PW.ge(c.id, "dele")}`); }
+    if (Object.keys(r).some(k => bota({ id: k }))) for (const k in I) if (bota({ id: k }) && !r[k] && serve(c.id, c.p, k)) poe(k, "fam", Tx("bota que serve ") + PW.ge(c.id, "nele"));
     for (const k in e.fora || {}) delete r[k]; return r;
   }
   const cT = new Map(), tiposM = (c, m) => { const z = m._t ||= {}, q = c.id + c.p; if (z[q]) return z[q]; const k = q + JSON.stringify([c.arv, (m.edit || {})[c.id]]); if (!cT.has(k)) { if (cT.size > 40) cT.clear(); cT.set(k, tipos(c, m)); } return z[q] = cT.get(k); };

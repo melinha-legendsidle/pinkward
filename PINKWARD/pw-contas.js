@@ -7,13 +7,14 @@ const PW = (() => {
   const LETRAS = ["D", "C", "B", "A", "S", "SS", "SSS"], PESO = { D: .73, C: .82, B: .91, A: 1, S: 1.1, SS: 1.21, SSS: 1.34 }, GANHO = [0, 2, 4, 7, 10, 14, 18, 23, 29, 36, 45];
   const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`´]/g, "'").toLowerCase().replace(/\s+/g, " ").trim();
   // Texto escrito no masculino, falado certo pra cada campeão.
-  const FEM = /^(zeri|irelia|lux|ahri|katarina|lulu)$/, ge = (id, t) => FEM.test(id) && t ? t.replace(/(^|[^a-zà-ÿ])([Ee])le(?![a-zà-ÿ])/g, "$1$2la").replace(/(^|[^a-zà-ÿ])([DdNn])ele(?![a-zà-ÿ])/g, "$1$2ela") : t;
+  const FEM = /^(zeri|irelia|lux|ahri|katarina|lulu)$/, ge = (id, t) => PWI.lg !== "pt" ? Tx(t) : FEM.test(id) && t ? t.replace(/(^|[^a-zà-ÿ])([Ee])le(?![a-zà-ÿ])/g, "$1$2la").replace(/(^|[^a-zà-ÿ])([DdNn])ele(?![a-zà-ÿ])/g, "$1$2ela") : t;
   const PORNOME = {}; for (const k in I) PORNOME[norm(I[k][0])] = k;
   const CAMPNOME = {}; for (const k in C) CAMPNOME[norm(C[k].n)] = k;
-  const inteiro = n => Math.round(n).toLocaleString("pt-BR");
-  const curto = n => { if (n === null || n === undefined || !isFinite(n)) return "?"; const f = (x, s) => x.toLocaleString("pt-BR", { maximumFractionDigits: x < 10 ? 2 : x < 100 ? 1 : 0 }) + s; return n >= 1e9 ? f(n / 1e9, " bi") : n >= 1e6 ? f(n / 1e6, " mi") : n >= 1e4 ? f(n / 1e3, " mil") : inteiro(n); };
+  const SUF = { pt: [" bi", " mi", " mil"], en: ["B", "M", "K"], es: [" B", " M", " k"] }[PWI.lg];
+  const inteiro = n => Math.round(n).toLocaleString(PWI.LOC);
+  const curto = n => { if (n === null || n === undefined || !isFinite(n)) return "?"; const f = (x, s) => x.toLocaleString(PWI.LOC, { maximumFractionDigits: x < 10 ? 2 : x < 100 ? 1 : 0 }) + s; return n >= 1e9 ? f(n / 1e9, SUF[0]) : n >= 1e6 ? f(n / 1e6, SUF[1]) : n >= 1e4 ? f(n / 1e3, SUF[2]) : inteiro(n); };
   const numero = s => { const m = /([\d.]+(?:,\d+)?)\s*(bi|mi(?!l)|mil|k)?/i.exec(String(s)); if (!m) return 0; const u = (m[2] || "").toLowerCase(); return parseFloat(m[1].replace(/\./g, "").replace(",", ".")) * (u === "bi" ? 1e9 : u === "mi" ? 1e6 : u ? 1e3 : 1) || 0; };
-  function tempo(ms) { if (!(ms > 0)) return "agora"; const m = Math.floor(ms / 6e4), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60); return !m ? "menos de 1 min" : d ? `${d}d ${h}h` : h ? `${h}h ${m % 60}min` : `${m} min`; }
+  function tempo(ms) { if (!(ms > 0)) return Tx("agora"); const m = Math.floor(ms / 6e4), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60); return !m ? Tx("menos de 1 min") : d ? `${d}d ${h}h` : h ? `${h}h ${m % 60}min` : `${m} min`; }
 
   /* ---------- time e zonas ---------- */
   const ZN = D.zonas.map(z => ({ n: z[0], de: z[1], ate: z[2], abre: z[3], chefe: z[4] })).map(z => ({ ...z, k: norm(z.n) }));
@@ -25,11 +26,11 @@ const PW = (() => {
   const zonaDe = n => ZN.filter(z => z.de <= n && z.abre <= n).pop() || ZN[0], parteXp = (n, z) => n <= z.ate ? 100 : Math.max(10, 100 - 2 * (n - z.ate));
   function conselho(c) {
     const z = ZN.find(x => x.n === c.zona), i = zonaDe(c.nivel);
-    if (!c.cacando) return { t: "ruim", titulo: "Está parado", texto: `Manda caçar em ${i.n}.`, z: i.n };
-    if (!z || z === i) return z ? { t: "ok", titulo: "Zona certa", texto: `${z.n} vai do nível ${z.de} ao ${z.ate}.` } : { t: "ok", titulo: "Caçando", texto: "" };
-    if (c.nivel < z.de) return { t: "aviso", titulo: "Zona acima do nível", texto: `${z.n} começa no ${z.de}. Compara o XP por hora com ${i.n}.` };
-    if (c.nivel > z.ate) return { t: "aviso", titulo: `Muda pra ${i.n}`, texto: `Passou do teto de ${z.n} e recebe só ${parteXp(c.nivel, z)}% do XP.`, z: i.n };
-    return { t: "dica", titulo: `Já dá pra testar ${i.n}`, texto: `Ela começa no nível ${i.de}. Se morrer ou o XP por hora cair, volta pra ${z.n}.`, z: i.n };
+    if (!c.cacando) return { t: "ruim", titulo: "Está parado", texto: Lx`Manda caçar em ${i.n}.`, z: i.n };
+    if (!z || z === i) return z ? { t: "ok", titulo: "Zona certa", texto: Lx`${z.n} vai do nível ${z.de} ao ${z.ate}.` } : { t: "ok", titulo: "Caçando", texto: "" };
+    if (c.nivel < z.de) return { t: "aviso", titulo: "Zona acima do nível", texto: Lx`${z.n} começa no ${z.de}. Compara o XP por hora com ${i.n}.` };
+    if (c.nivel > z.ate) return { t: "aviso", titulo: Lx`Muda pra ${i.n}`, texto: Lx`Passou do teto de ${z.n} e recebe só ${parteXp(c.nivel, z)}% do XP.`, z: i.n };
+    return { t: "dica", titulo: Lx`Já dá pra testar ${i.n}`, texto: Lx`Ela começa no nível ${i.de}. Se morrer ou o XP por hora cair, volta pra ${z.n}.`, z: i.n };
   }
   const xpAte = (n, alvo) => alvo > n && n >= 1 && alvo <= 500 ? D.xp[alvo - 1] - D.xp[n - 1] : 0;
 
@@ -40,18 +41,18 @@ const PW = (() => {
     return { id, l: m[2], r: Math.min(10, +(/, \+(\d+)/.exec(r) || [0, 0])[1]), min: +(/Precisa do nível (\d+)/i.exec(r) || [0, 0])[1], tr: /trancado/i.test(r) };
   }
   // cp: a faixa da cópia, só quando há outra igual por fora em faixa diferente.
-  const chaveI = x => x.id + "|" + x.l + "|" + x.r + (x.cp ? "|" + x.cp : ""), nomeI = x => `${I[x.id][0]} ${x.l}${x.r ? " +" + x.r : ""}${x.cp ? ` (faixa ${x.cp})` : ""}`, daChave = k => { const [id, l, r, cp] = k.split("|"); return cp ? { id, l, r: +r, cp: +cp } : { id, l, r: +r }; };
+  const chaveI = x => x.id + "|" + x.l + "|" + x.r + (x.cp ? "|" + x.cp : ""), nomeI = x => `${I[x.id][0]} ${x.l}${x.r ? " +" + x.r : ""}${x.cp ? Lx` (faixa ${x.cp})` : ""}`, daChave = k => { const [id, l, r, cp] = k.split("|"); return cp ? { id, l, r: +r, cp: +cp } : { id, l, r: +r }; };
   const FAIXAS = [1, 20, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500];
   const forcaDaFaixa = (f, n) => { const i = FAIXAS.indexOf(f), fim = i >= 0 && i < FAIXAS.length - 1 ? FAIXAS[i + 1] : f + 50; return n <= fim ? 1 : 1 / (1 + .12 * (n - fim) / 50); };
   const forca = (l, r) => PESO[l] * (1 + GANHO[r || 0] / 100);
   // Quanto o item combina com o campeão: 3 = conjunto do caminho dele ou brilha com talento que ele já tem, 2 = brilha no caminho ou é de outro conjunto dele, 1 = família dele.
   function combina(item, id, p, arv) {
     const c = C[id]; if (!c || !I[item]) return { n: 0, por: "" };
-    if (p !== undefined && p !== null && c.p[p].s.includes(item)) return { n: 3, por: `está no conjunto do caminho ${c.p[p].n}` };
-    const brilha = c.p.flatMap((q, j) => q.t.filter(t => t[7].includes(item)).map(t => ({ t, j }))), ja = arv && brilha.find(x => arv[x.t[0]] > 0); if (ja) return { n: 3, por: `brilha com ${ja.t[1]}, que ${ge(id, "ele")} já tem` };
-    const cam = brilha.find(x => x.j === p); if (cam) return { n: 2, por: `brilha com ${cam.t[1]}` };
-    const o = c.p.find(q => q.s.includes(item)); if (o) return { n: 2, fora: o.n, por: `serve se você trocar pro caminho ${o.n}` };
-    const f = I[item][2].split(", ").find(x => x && c.f.includes(x)); return f ? { n: 1, por: `é de ${f}, família ${ge(id, "dele")}` } : { n: 0, por: "" };
+    if (p !== undefined && p !== null && c.p[p].s.includes(item)) return { n: 3, por: Lx`está no conjunto do caminho ${c.p[p].n}` };
+    const brilha = c.p.flatMap((q, j) => q.t.filter(t => t[7].includes(item)).map(t => ({ t, j }))), ja = arv && brilha.find(x => arv[x.t[0]] > 0); if (ja) return { n: 3, por: Lx`brilha com ${ja.t[1]}, que ${ge(id, "ele")} já tem` };
+    const cam = brilha.find(x => x.j === p); if (cam) return { n: 2, por: Lx`brilha com ${cam.t[1]}` };
+    const o = c.p.find(q => q.s.includes(item)); if (o) return { n: 2, fora: o.n, por: Lx`serve se você trocar pro caminho ${o.n}` };
+    const f = I[item][2].split(", ").find(x => x && c.f.includes(x)); return f ? { n: 1, por: Lx`é de ${f}, família ${ge(id, "dele")}` } : { n: 0, por: "" };
   }
   // leitura: { campeão: { itens: { chave: {dif, total, lugar} } } }. Cada item vai pra quem ganha mais com ele, até 3 trocas por campeão.
   function planejar(leitura, quantos, time) {
@@ -88,20 +89,20 @@ const PW = (() => {
   const quantosDao = (itens, a) => itens.filter(i => I[i] && I[i][4].some(x => ATR[a].test(x))).length;
   // Nota de um talento, na ordem do que importa pra caçar: item que ela tem > pegar vários > dano > recarga > defesa.
   function nota(t, ctx) {
-    const e = t[5], por = []; let s = 0; const br = t[7].find(i => ctx.tem.has(i)); if (br) { s += 3; por.push(`brilha com ${I[br][0]}, que você tem`); } else if (t[7].some(i => ctx.conj.includes(i))) s += .5;
+    const e = t[5], por = []; let s = 0; const br = t[7].find(i => ctx.tem.has(i)); if (br) { s += 3; por.push(Lx`brilha com ${I[br][0]}, que você tem`); } else if (t[7].some(i => ctx.conj.includes(i))) s += .5;
     if (/em mais \d+ monstros|em volta|em um leque|em uma linha|todos os/i.test(e)) { s += 2; por.push("pega vários monstros"); }
     if (/causa|mais dano|[Dd]ano (com|crítico|de ataque) |Poder de habilidade \+|Dano de ataque \+|Velocidade de ataque|Chance de crítico|Ganha A[DP]/.test(e)) { s += 2; por.push("aumenta o dano"); }
     if (/[Rr]ecarga de [QWER]|Aceleração/.test(e)) { s += 1; por.push("habilidade volta antes"); }
     if (/escudo|cura|Vida máxima|Armadura \+|Resistência mágica \+|menos dano/.test(e)) { s += .5; por.push("aguenta mais"); }
     const pede = [[/Vida de bônus/, "vida", "Vida"], [/% do AP|Ganha AP/, "ap", "Poder de habilidade"], [/AD de bônus/, "ad", "Dano de ataque"], [/% da Armadura|Armadura de bônus/, "arm", "Armadura"]].filter(([re]) => re.test(e)), falta = pede.filter(([, a]) => quantosDao(ctx.usa, a) < 2);
-    if (pede.length && falta.length === pede.length) { s -= 1.5; por.push(`só rende com itens de ${falta[0][2]}`); } return { s, por };
+    if (pede.length && falta.length === pede.length) { s -= 1.5; por.push(Lx`só rende com itens de ${falta[0][2]}`); } return { s, por };
   }
   function contexto(id, p, veste, bolsa) { const conj = C[id].p[p].s, v = (veste || []).map(x => x.id); return { conj, usa: v.length >= 4 ? v : conj, tem: new Set([...v, ...(bolsa || []).filter(x => I[x.id][1] === "l").map(x => x.id)]) }; }
   function caminho(id, b, fixo, veste, bolsa) {
     if (fixo === 0 || fixo === 1 || fixo === 2) return { p: fixo, por: "Você escolheu esse." };
     const g = [0, 1, 2].map(p => gasto(id, b || {}, p)), mx = Math.max(...g); if (mx >= 12) return { p: g.indexOf(mx), por: "É onde ele já tem mais pontos." };
     const tem = new Set([...(veste || []), ...(bolsa || [])].map(x => x.id)), n = C[id].p.map((c, i) => c.s.filter(x => tem.has(x)).length * 2 - (c.dep ? 1 : 0) - i * .1), m = Math.max(...n), p = n.indexOf(m), q = C[id].p[p].s.filter(x => tem.has(x)).length;
-    return { p, por: q ? `Você já tem ${q} ${q > 1 ? "itens" : "item"} do conjunto dele.` : "É o que menos depende de item específico." };
+    return { p, por: q ? Lx`Você já tem ${q} ${q > 1 ? "itens" : "item"} do conjunto dele.` : "É o que menos depende de item específico." };
   }
   function escolhido(id, p, grupo, b, ctx, esc) { const t = grupo.map(r => C[id].p[p].t[r]), ja = t.find(x => b[x[0]] > 0); if (ja) return ja[0]; const f = esc && esc[id + p + grupo[0]]; if (f && t.some(x => x[0] === f)) return f; return t.map(x => [nota(x, ctx).s, x[0]]).sort((a, c) => c[0] - a[0])[0][1]; }
   function segundo(id, p) { const { m } = mapa(id); return [0, 1, 2].filter(q => q !== p).map(q => [C[id].c.filter(([, k]) => { const s = k.map(x => m[x] && m[x].p); return s.includes(p) && s.includes(q); }).length - (C[id].p[q].dep ? .5 : 0), q]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[1]); }

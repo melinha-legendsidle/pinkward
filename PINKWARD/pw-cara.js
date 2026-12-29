@@ -18,7 +18,25 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .painel.espera{opacity:.01;will-change:transform,opacity}.painel.cresce{will-change:transform,opacity;transform-origin:var(--ox,50%) var(--oy,0);animation:cresce .24s cubic-bezier(.2,.9,.3,1)}@keyframes cresce{from{transform:scale(.05);opacity:.2}45%{opacity:1}}
 .painel.espera.estica0{opacity:1;background:none}.estica0>:not(nav){opacity:.01}.painel.estica{background:none}.estica0>nav,.estica>nav{z-index:3}.estica0>main,.estica>main,.estica0>.topo,.estica>.topo{will-change:transform;background-color:var(--fundo)}.estica0>.topo,.estica>.topo{background-color:var(--rosa)}.estica>:not(nav){animation:gaveta .22s cubic-bezier(.2,.9,.3,1)}@keyframes gaveta{from{transform:translateY(-680px)}}
 .ward.engole{animation:engole .26s cubic-bezier(.2,.9,.3,1)}@keyframes engole{35%{transform:scale(1.16,1.1)}70%{transform:scale(.96)}}@keyframes sobe{to{clip-path:inset(0 38% 100% 38%)}}@keyframes desce{from{clip-path:inset(0 38% 100% 38%)}to{clip-path:inset(0 0 0 0)}}
-.topo{flex:none;display:flex;align-items:center;gap:14px;min-height:46px;padding:7px 10px 7px 16px;background:var(--rosa);color:#22000f}.topo h1{font-size:30px}.topo small{font-size:12px;font-weight:700;white-space:nowrap}.x{background:#22000f;color:var(--claro);border:0;width:32px;height:32px;font-size:20px;line-height:1;clip-path:var(--corte)}
+.topo{flex:none;display:flex;align-items:center;gap:14px;min-height:46px;padding:7px 10px 7px 16px;background:var(--rosa);color:#22000f}.topo h1{font-size:30px}
+.soidi nav,.soidi .nova{display:none}
+.soidi .topo small,.soidi .topo .espia{visibility:hidden}
+.idip{padding:26px 10px 34px;text-align:center}
+.idip h2{font-size:34px;margin:0 0 20px}
+.idib{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.idib button{border:0;min-width:170px;padding:20px 18px;background:var(--placa2);color:var(--txt);clip-path:var(--corte);font:400 24px/1 "PW Placa",sans-serif;cursor:pointer}
+.idib button:hover{background:#48192e}
+.idib button[aria-checked=true]{background:var(--rosa);color:#22000f}
+.idic{font-size:16px;padding:12px 34px}
+.idi{gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.nova{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 10px 9px 16px;background:#5ff0b5;color:#04261a;font-size:13px}
+.nova[hidden]{display:none}
+.nova .x1{flex:1 1 220px;min-width:0}
+.nova .bt{background:#0b4431;color:#e6fff5;text-decoration:none;line-height:1.2}
+.nova .bt:hover{background:#0f5c42}
+.nova .xn{border:0;background:none;color:#04261a;font-size:20px;line-height:1;padding:4px 8px;cursor:pointer}
+.nova ol{flex:1 0 100%;margin:2px 0 4px;padding:0 0 0 20px;line-height:1.5}
+.nova code{font:700 12px/1.4 monospace;background:#0b4431;color:#e6fff5;padding:1px 5px;user-select:all}.topo small{font-size:12px;font-weight:700;white-space:nowrap}.x{background:#22000f;color:var(--claro);border:0;width:32px;height:32px;font-size:20px;line-height:1;clip-path:var(--corte)}
 nav{--luz:var(--rosa);flex:none;position:relative;display:flex;background:var(--placa);padding:15px 8px 0;overflow:hidden}
 nav button{--p:0;position:relative;z-index:1;flex:1 1 0;min-width:0;border:0;background:none;padding:4px 0 9px;color:var(--fraco);display:flex;flex-direction:column;align-items:center;gap:7px;font:400 18px/1 "PW Placa",sans-serif}
 nav button svg{width:33px;height:33px;transform-origin:50% 100%;transform:scale(calc(1 + var(--p)*.36));transition:transform .09s linear}nav button span{transition:color .12s}
