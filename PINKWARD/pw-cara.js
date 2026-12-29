@@ -29,6 +29,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .idib button[aria-checked=true]{background:var(--rosa);color:#22000f}
 .idic{font-size:16px;padding:12px 34px}
 .idi{gap:8px;margin:0 0 18px;flex-wrap:wrap}
+nav button.larga{flex:0 0 104px}nav button.larga span{white-space:nowrap}
+.rfn{flex:none;min-width:74px;text-align:center;padding:7px 10px 8px;background:var(--menta);color:#032217;clip-path:var(--corte0)}.rfn small{display:block;font-size:10.5px;font-weight:700;line-height:1.1}.rfn b{font:400 27px/1 "PW Placa",sans-serif}.rfn.risco{background:#ffb84d;color:#2b1500}.rf .dir{min-width:92px}.rf>.bt{flex:none}
 .dc{flex:none;display:flex;align-items:center;gap:9px;height:36px;margin:-3px 0;padding:0 14px 0 0;background:#22000f;color:#fff;text-decoration:none;clip-path:var(--corte0);transition:background .12s}
 .dc img{width:36px;height:36px;image-rendering:pixelated;transition:transform .12s}
 .dc b{font:400 17px/1 "PW Placa",sans-serif;white-space:nowrap}
