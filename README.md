@@ -22,6 +22,14 @@ Você coloca seus campeões em ordem, do 1 ao 4, e o primeiro escolhe item antes
 
 <p align="center"><img src="imagens/build.png" width="440" alt="A build da Irelia na PINKWARD, com o campeão no meio e os itens em volta"></p>
 
+## 🔨 O que vale refinar
+
+Tem item no baú que não entra na build AGORA, mas entraria com uns refinos. Ela mostra qual é, pra qual campeão, no lugar de quê e **até quanto refinar**. Tipo: "refina até +6, +104 de Poder".
+
+Até o +7 o número fica verde, porque a falha não tira nível. Do +8 em diante fica laranja, porque aí cada falha tira um.
+
+O botão **Refinar** pega o item no baú, leva até o Ornn e deixa na bigorna. Quem clica pra gastar o ouro é você. Chegou no número, ele sai da lista.
+
 ## 💯 Sua build tem nota
 
 É a nota geral da sua build, de 0 a 100, comparada com a melhor build possível. A conta usa o Poder do próprio jogo e os conjuntos da wiki, e é igual pra todo mundo.
@@ -60,7 +68,7 @@ No fim do dia dá pra ver quanto cada um caçou, quanto tempo ficou parado e qua
 
 Dá pra criar meta também, tipo "quero a Zeri no 150". Ela calcula mais ou menos quando chega e o que fazer até lá.
 
-## 🎒 Mochila sem susto
+## 🎒 Mochila e baú sem susto
 
 Ela separa o que vestir, juntar, guardar e derreter. Lendário ela NUNCA derrete sozinha, só se você marcar e confirmar. De S pra cima, nem assim.
 
@@ -112,7 +120,7 @@ No Firefox, baixa o ZIP novo e carrega ele no lugar do antigo.
 
 No Chrome, baixa o ZIP de novo e troca os arquivos da pasta pelos novos. Ela se recarrega sozinha, e suas regras continuam. Quem usa o GitHub Desktop só clica em **Pull origin**.
 
-Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.1 é mais nova que a 9.9.
+Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.2 é mais nova que a 9.9.
 
 ## Bom saber
 
@@ -136,6 +144,7 @@ O Discord do Hospício da Mel é aberto pra TODO MUNDO que joga.
 PINKWARD is a free coach for [Legends Idle](https://legendsidle.lol/), for Chrome, Firefox and Zen Browser. It NEVER asks for your password.
 
 - 🛡️ **One-click builds.** It checks your vault, your bag and what each champion is wearing, tests items in the game itself and keeps the best ones. Didn't like it? Undo.
+- 🔨 **What's worth refining:** which item, for which champion and up to what number, with a button that takes it to Ornn. You make the final click.
 - 💯 **Build score, 0 to 100**, compared to the best possible build. A 30 is normal, 100 is everything at SSS +10.
 - 🏆 **Item tier list**, overall or for one champion.
 - 👥 **Your whole clan on one screen**, with everyone's items and score.
@@ -170,6 +179,7 @@ Found a bug? Come to [our Discord](https://discord.gg/hFtCZCgKud). English is we
 PINKWARD es un coach gratis para [Legends Idle](https://legendsidle.lol/), para Chrome, Firefox y Zen Browser. NUNCA pide tu contraseña.
 
 - 🛡️ **Builds con un clic.** Mira el baúl, la mochila y lo que lleva cada campeón, prueba los objetos en el propio juego y deja los mejores. ¿No te gustó? Deshacer.
+- 🔨 **Qué vale la pena refinar:** qué objeto, para qué campeón y hasta qué número, con un botón que lo lleva a Ornn. El último clic es tuyo.
 - 💯 **Nota de la build, de 0 a 100**, comparada con la mejor build posible. Un 30 es normal, el 100 es todo en SSS +10.
 - 🏆 **Tier list de objetos**, general o para un solo campeón.
 - 👥 **Todo el clan en una pantalla**, con los objetos y la nota de cada uno.

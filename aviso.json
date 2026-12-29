@@ -1,9 +1,9 @@
 {
- "chrome": "1.1.1",
- "firefox": "1.1.1",
+ "chrome": "1.2",
+ "firefox": "1.2",
  "novo": {
-  "pt": "Agora tem um botão pro nosso Discord no topo.",
-  "en": "There's now a button to our Discord at the top.",
-  "es": "Ahora hay un botón a nuestro Discord arriba."
+  "pt": "O jogo mudou a dica dos itens e o Montar build foi corrigido. E agora ela diz o que vale refinar, e até quanto.",
+  "en": "The game changed its item tooltips, so builds were fixed. It also tells you what to refine, and how far.",
+  "es": "El juego cambió la información de los objetos y las builds se corrigieron. Además te dice qué refinar y hasta cuánto."
  }
 }
