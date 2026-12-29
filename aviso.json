@@ -1,9 +1,9 @@
 {
- "chrome": "1.1",
- "firefox": "1.1",
+ "chrome": "1.1.1",
+ "firefox": "1.1.1",
  "novo": {
-  "pt": "Agora em português, inglês e espanhol, e com aviso de versão nova.",
-  "en": "Now in Portuguese, English and Spanish, with new version alerts.",
-  "es": "Ahora en portugués, inglés y español, y con aviso de versión nueva."
+  "pt": "Agora tem um botão pro nosso Discord no topo.",
+  "en": "There's now a button to our Discord at the top.",
+  "es": "Ahora hay un botón a nuestro Discord arriba."
  }
 }
