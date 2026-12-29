@@ -29,6 +29,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .idib button[aria-checked=true]{background:var(--rosa);color:#22000f}
 .idic{font-size:16px;padding:12px 34px}
 .idi{gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.dc{flex:none;background:#22000f;color:var(--claro);font-size:12.5px;font-weight:700;line-height:1;padding:10px 12px;text-decoration:none;clip-path:var(--corte0)}
+.dc:hover{background:#48192e}
+a.bt.dc2{color:var(--claro);text-decoration:none;line-height:1.2}
+.lin[data-k=hosp]{margin:8px 0 10px}
 .nova{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 10px 9px 16px;background:#5ff0b5;color:#04261a;font-size:13px}
 .nova[hidden]{display:none}
 .nova .x1{flex:1 1 220px;min-width:0}
