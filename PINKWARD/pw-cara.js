@@ -29,10 +29,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .idib button[aria-checked=true]{background:var(--rosa);color:#22000f}
 .idic{font-size:16px;padding:12px 34px}
 .idi{gap:8px;margin:0 0 18px;flex-wrap:wrap}
-.dc{flex:none;background:#22000f;color:var(--claro);font-size:12.5px;font-weight:700;line-height:1;padding:10px 12px;text-decoration:none;clip-path:var(--corte0)}
-.dc:hover{background:#48192e}
-a.bt.dc2{color:var(--claro);text-decoration:none;line-height:1.2}
-.lin[data-k=hosp]{margin:8px 0 10px}
+.dc{flex:none;display:flex;align-items:center;gap:9px;height:36px;margin:-3px 0;padding:0 14px 0 0;background:#22000f;color:#fff;text-decoration:none;clip-path:var(--corte0);transition:background .12s}
+.dc img{width:36px;height:36px;image-rendering:pixelated;transition:transform .12s}
+.dc b{font:400 17px/1 "PW Placa",sans-serif;white-space:nowrap}
+.dc:hover{background:#5b3fc4}.dc:hover img{transform:scale(1.12)}
+.hosp{display:flex;align-items:center;gap:18px;margin:22px 0 6px;padding:12px 18px 12px 12px;background:linear-gradient(100deg,#5b3fc4,#3a1f6e 58%,#3b1030);clip-path:var(--corte)}
+.hosp img{flex:none;width:104px;height:104px;image-rendering:pixelated;clip-path:var(--corte0)}
+.hosp .x1{flex:1;min-width:0}.hosp h3{margin:0 0 5px;font-size:27px;line-height:1;color:#fff}.hosp p{margin:0;color:#e4dbff;font-size:13.5px;line-height:1.45}
+.hosp a{flex:none;background:#f0a050;color:#22000f;font-weight:700;font-size:14px;line-height:1;padding:13px 18px;text-decoration:none;clip-path:var(--corte0)}.hosp a:hover{background:#f0d890}
+@media(max-width:700px){.dc{padding:0}.dc b{display:none}.hosp{flex-wrap:wrap}}
 .nova{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 10px 9px 16px;background:#5ff0b5;color:#04261a;font-size:13px}
 .nova[hidden]{display:none}
 .nova .x1{flex:1 1 220px;min-width:0}
