@@ -1,20 +1,22 @@
 # 👁️ PINKWARD
 ### Um coach pro seu Legends Idle
 
+🇧🇷 Português · [🇺🇸 English](#-english) · [🇪🇸 Español](#-español)
+
 A PINKWARD saiu da beta. **Essa é a versão oficial!**
 
 Sabe quando você abre a mochila, tem dez lendários lá dentro e você não faz ideia do que fazer com eles? Foi por isso que eu fiz ela.
 
 Eu sou coach de League of Legends, e queria um coach pro [Legends Idle](https://legendsidle.lol/) também. Alguém que olhasse o time e falasse "esse item é melhor pra Irelia, e o Galio tá na zona errada". O nome vem da sentinela rosa do LoL, por isso ela é um olho no topo da tela.
 
-É uma extensão pra Chrome e Firefox, é de graça e NÃO pede senha.
+É uma extensão pra Chrome, Firefox e Zen Browser, é de graça e NÃO pede senha. Funciona em **português, inglês e espanhol**.
 
 ## [⬇️ BAIXAR PRO CHROME](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD.zip)
-## [🦊 BAIXAR PRO FIREFOX](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD-FIREFOX.zip)
+## [🦊 BAIXAR PRO FIREFOX E ZEN](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD-FIREFOX.zip)
 
 ## 🛡️ Montar build com um clique
 
-Ela olha o baú, a mochila e o que cada campeão tá vestindo, testa no próprio jogo e deixa o melhor em cada um. O conjunto da wiki tem preferência, mas se ele custar Poder demais, vai o item mais forte.
+Ela olha o baú, a mochila e o que cada campeão tá vestindo, testa no próprio jogo e deixa o melhor em cada um. O conjunto da wiki tem preferência, mas se ele custar Poder demais, vai o item mais forte. Troca pequena ela nem faz: só vale a partir de 100 de Poder.
 
 Você coloca seus campeões em ordem, do 1 ao 4, e o primeiro escolhe item antes dos outros. Não gostou do resultado? Clica em Desfazer.
 
@@ -68,6 +70,12 @@ Cada campeão tem uma lista de itens, do melhor pro menos importante, e você po
 
 Quer que ela gaste os pontos sozinha? Liga em Regras. Vem DESLIGADO.
 
+## 🌎 Três idiomas
+
+Na primeira vez que abre, ela pergunta o idioma: português, English ou Español. Mudou de ideia? Troca em Regras.
+
+O jogo pode estar em qualquer um dos três também, não precisa ser o mesmo da PINKWARD.
+
 ## 🖼️ Um card pra postar
 
 Seu time, o Poder, a nota e o que mudou na semana, numa imagem pronta pra baixar.
@@ -80,13 +88,15 @@ Seu time, o Poder, a nota e o que mudou na semana, numa imagem pronta pra baixar
 2. Abre `chrome://extensions` e liga o **Modo do desenvolvedor**. Deixa ligado.
 3. Clica em **Carregar sem compactação** e escolhe a pasta **PINKWARD**.
 4. Abre o Legends Idle e aperta F5. O olho rosa aparece no topo.
+5. Escolhe o idioma e pronto.
 
-## 🦊 Como instalar no Firefox
+## 🦊 Como instalar no Firefox e no Zen Browser
 
 1. [**BAIXA AQUI**](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD-FIREFOX.zip). NÃO precisa extrair.
 2. Cola isto na barra de endereço e aperta Enter: `about:debugging#/runtime/this-firefox`
 3. Clica em **Carregar extensão temporária** e escolhe o arquivo **PINKWARD-FIREFOX.zip**.
 4. Abre o Legends Idle e aperta F5. O olho rosa aparece no topo.
+5. Escolhe o idioma e pronto.
 
 **Fechou o Firefox? Ela sai.** O Firefox só deixa fixo o que passou pela Mozilla, então quando abrir de novo você repete do passo 2 ao 4. Suas regras continuam salvas.
 
@@ -96,17 +106,20 @@ Precisa do Firefox 128 ou mais novo, no computador.
 
 ## Como atualizar
 
+A partir da 1.1, a PINKWARD avisa quando sai versão nova, com o botão pra baixar.
+
 No Firefox, baixa o ZIP novo e carrega ele no lugar do antigo.
 
 No Chrome, baixa o ZIP de novo e troca os arquivos da pasta pelos novos. Ela se recarrega sozinha, e suas regras continuam. Quem usa o GitHub Desktop só clica em **Pull origin**.
 
-Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.0 é a mais nova.
+Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.1 é mais nova que a 9.9.
 
 ## Bom saber
 
-- Só funciona no computador, no Chrome ou no Firefox.
+- Só funciona no computador, no Chrome, no Firefox ou no Zen Browser.
 - A correção de zona de XP já vem LIGADA. Quer escolher na mão? Desliga em Regras.
 - Ela clica no jogo por você, e o que ela lê fica no seu computador.
+- O aviso de versão nova só consulta esta página aqui no GitHub. Nada seu é enviado.
 - Quem fez fui eu, não a equipe do Legends Idle.
 - ⏸️ A parte do Mercado está pausada por enquanto.
 
@@ -115,3 +128,71 @@ Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.0 é a mais
 O Discord do Hospício da Mel é aberto pra TODO MUNDO que joga.
 
 [![ENTRAR NO HOSPÍCIO](https://img.shields.io/badge/ENTRAR_NO_HOSP%C3%8DCIO-ff2e8e?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/hFtCZCgKud)
+
+---
+
+## 🇺🇸 English
+
+PINKWARD is a free coach for [Legends Idle](https://legendsidle.lol/), for Chrome, Firefox and Zen Browser. It NEVER asks for your password.
+
+- 🛡️ **One-click builds.** It checks your vault, your bag and what each champion is wearing, tests items in the game itself and keeps the best ones. Didn't like it? Undo.
+- 💯 **Build score, 0 to 100**, compared to the best possible build. A 30 is normal, 100 is everything at SSS +10.
+- 🏆 **Item tier list**, overall or for one champion.
+- 👥 **Your whole clan on one screen**, with everyone's items and score.
+- ⬆️ **Best XP zone** for each champion, and it moves them there. You can turn this off in Rules.
+- 📣 **What to do now:** idle champions, potions running out, bag filling up, good drops.
+- 🎯 **Daily review and goals**, bag sorting, skill tree and a card to share.
+
+Legendaries are NEVER salvaged on their own, only if you select and confirm them.
+
+**Chrome**
+
+1. [**DOWNLOAD**](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD.zip) and unzip it into a folder you won't delete.
+2. Open `chrome://extensions` and turn on **Developer mode**. Leave it on.
+3. Click **Load unpacked** and pick the **PINKWARD** folder.
+4. Open Legends Idle, press F5 and choose **English**.
+
+**Firefox and Zen Browser**
+
+1. [**DOWNLOAD**](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD-FIREFOX.zip). DON'T unzip it.
+2. Paste this in the address bar and press Enter: `about:debugging#/runtime/this-firefox`
+3. Click **Load Temporary Add-on** and pick **PINKWARD-FIREFOX.zip**.
+4. Open Legends Idle, press F5 and choose **English**.
+
+Firefox removes it when you close the browser, so repeat steps 2 to 4 next time. Your settings stay.
+
+Found a bug? Come to [our Discord](https://discord.gg/hFtCZCgKud). English is welcome.
+
+---
+
+## 🇪🇸 Español
+
+PINKWARD es un coach gratis para [Legends Idle](https://legendsidle.lol/), para Chrome, Firefox y Zen Browser. NUNCA pide tu contraseña.
+
+- 🛡️ **Builds con un clic.** Mira el baúl, la mochila y lo que lleva cada campeón, prueba los objetos en el propio juego y deja los mejores. ¿No te gustó? Deshacer.
+- 💯 **Nota de la build, de 0 a 100**, comparada con la mejor build posible. Un 30 es normal, el 100 es todo en SSS +10.
+- 🏆 **Tier list de objetos**, general o para un solo campeón.
+- 👥 **Todo el clan en una pantalla**, con los objetos y la nota de cada uno.
+- ⬆️ **La mejor zona de XP** para cada campeón, y lo manda allí. Se puede apagar en Reglas.
+- 📣 **Qué hacer ahora:** campeones parados, pociones por acabarse, mochila llenándose, buenos objetos.
+- 🎯 **Resumen del día y metas**, orden de la mochila, árbol y una tarjeta para compartir.
+
+Los legendarios NUNCA se funden solos, solo si los marcas y confirmas.
+
+**Chrome**
+
+1. [**DESCARGAR**](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD.zip) y descomprime en una carpeta que no vayas a borrar.
+2. Abre `chrome://extensions` y activa el **Modo de desarrollador**. Déjalo activado.
+3. Haz clic en **Cargar descomprimida** y elige la carpeta **PINKWARD**.
+4. Abre Legends Idle, pulsa F5 y elige **Español**.
+
+**Firefox y Zen Browser**
+
+1. [**DESCARGAR**](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD-FIREFOX.zip). NO hace falta descomprimir.
+2. Pega esto en la barra de direcciones y pulsa Enter: `about:debugging#/runtime/this-firefox`
+3. Haz clic en **Cargar complemento temporal** y elige **PINKWARD-FIREFOX.zip**.
+4. Abre Legends Idle, pulsa F5 y elige **Español**.
+
+Firefox la quita al cerrar el navegador, así que repite los pasos 2 a 4 la próxima vez. Tus ajustes se quedan.
+
+¿Encontraste un error? Ven a [nuestro Discord](https://discord.gg/hFtCZCgKud). Puedes escribir en español.
