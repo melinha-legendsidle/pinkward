@@ -1,18 +1,18 @@
 {
- "chrome": "1.4",
- "firefox": "1.4",
+ "chrome": "1.5",
+ "firefox": "1.5",
  "novo": {
-  "pt": "12 idiomas! E montar build agora busca o máximo de farm sem perder muito Poder, no máximo 5%.",
-  "en": "12 languages! And Equip build now looks for the most farm without losing much Power, 5% at most.",
-  "es": "¡12 idiomas! Y armar build ahora busca el máximo de farmeo sin perder mucho Poder, 5% como máximo.",
-  "fr": "Maintenant en français ! Le jeu doit rester en anglais.",
-  "de": "Jetzt auf Deutsch! Das Spiel muss auf Englisch bleiben.",
-  "tr": "Artık Türkçe! Oyun İngilizce kalmalı.",
-  "ru": "Теперь на русском! Игра должна оставаться на английском.",
-  "zh": "现已支持中文！游戏需保持英文。",
-  "ja": "日本語に対応！ゲームは英語のままで。",
-  "ko": "이제 한국어를 지원해요! 게임은 영어로 두세요.",
-  "vi": "Đã có tiếng Việt! Game cần để tiếng Anh.",
-  "id": "Kini berbahasa Indonesia! Game harus tetap bahasa Inggris."
+  "pt": "Tutorial, modo iniciante, e ela mede se a build nova rendeu mais.",
+  "en": "Tutorial, beginner mode, and it measures whether the new build did better.",
+  "es": "Tutorial, modo principiante, y mide si la build nueva rindió más.",
+  "fr": "Tutoriel, mode débutant, et mesure de la nouvelle build.",
+  "de": "Tutorial, Anfängermodus und Messung, ob der neue Build mehr bringt.",
+  "tr": "Eğitim, başlangıç modu ve yeni build ölçümü.",
+  "ru": "Обучение, режим новичка и замер нового билда.",
+  "zh": "新增教程、新手模式，并可测量新出装的效果。",
+  "ja": "チュートリアル、初心者モード、新しいビルドの計測。",
+  "ko": "튜토리얼, 초보자 모드, 새 빌드 측정.",
+  "vi": "Hướng dẫn, chế độ người mới và đo build mới.",
+  "id": "Tutorial, mode pemula, dan pengukuran build baru."
  }
 }

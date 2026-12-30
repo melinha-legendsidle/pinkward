@@ -26,6 +26,14 @@ Você coloca seus campeões em ordem, do 1 ao 4, e o primeiro escolhe item antes
 
 <p align="center"><img src="imagens/build.png" width="440" alt="A build da Irelia na PINKWARD, com o campeão no meio e os itens em volta"></p>
 
+## 📊 A build nova rendeu mais?
+
+Prometer é fácil, então ela MEDE. Depois que você troca de item, ela compara o XP que caiu de verdade na barra com o da build antiga, na mesma zona. Piorou? Dá pra desfazer. Só dá pra medir o campeão que está em foco no jogo.
+
+## 🔄 Quem eu ponho no time?
+
+Escolhe quem sairia, e ela simula os seus outros campeões no lugar, com os itens que você já tem. É uma estimativa, sem contar a árvore.
+
 ## 🔨 O que vale refinar
 
 Tem item no baú que não entra na build AGORA, mas entraria com uns refinos. Ela mostra qual é, pra qual campeão, no lugar de quê e **até quanto refinar**. Tipo: "refina até +6, +104 de Poder".
@@ -52,6 +60,8 @@ Quem tá online, quem subiu hoje, e a build de cada pessoa com itens e nota. Nin
 
 E tem o **Quem precisa disso?**. Sobrou um lendário? Ela fala pra quem do clã ele falta, e você copia o recado já pronto.
 
+Também tem o **Resumo da semana**: quem mais subiu, quem melhorou a build e quem apareceu com lendário SS. É só copiar e colar no Discord.
+
 <p align="center"><img src="imagens/cla.png" width="440" alt="As builds do clã, com a nota de cada pessoa"></p>
 
 ## ⬆️ Todo mundo na zona certa
@@ -72,6 +82,10 @@ No fim do dia dá pra ver quanto cada um caçou, quanto tempo ficou parado e qua
 
 Dá pra criar meta também, tipo "quero a Zeri no 150". Ela calcula mais ou menos quando chega e o que fazer até lá.
 
+## 📈 Sua evolução
+
+Um gráfico com o Poder, a nota e o nível do time a cada dia, mostrando o que fez subir. Fica guardado só no seu computador.
+
 ## 🎒 Mochila e baú sem susto
 
 Ela separa o que vestir, juntar, guardar e derreter. Lendário ela NUNCA derrete sozinha, só se você marcar e confirmar. De S pra cima, nem assim.
@@ -81,6 +95,10 @@ Ela separa o que vestir, juntar, guardar e derreter. Lendário ela NUNCA derrete
 Cada campeão tem uma lista de itens, do melhor pro menos importante, e você pode mudar. Ela também mostra o próximo talento e simula outra árvore antes de você gastar ouro.
 
 Quer que ela gaste os pontos sozinha? Liga em Regras. Vem DESLIGADO.
+
+## 🎓 Primeira vez? Ela te mostra tudo
+
+Na primeira vez que abre, a tela escurece e ela passa por cada aba com você. Começou a jogar agora? Escolhe o **modo iniciante**: 3 passos por vez, e as abas vão abrindo. Pra rever, vai em **Regras > Ver o tutorial**.
 
 ## 🌎 12 idiomas
 
@@ -124,13 +142,15 @@ No Firefox, baixa o ZIP novo e carrega ele no lugar do antigo.
 
 No Chrome, baixa o ZIP de novo e troca os arquivos da pasta pelos novos. Ela se recarrega sozinha, e suas regras continuam. Quem usa o GitHub Desktop só clica em **Pull origin**.
 
-Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.4 é mais nova que a 9.9.
+Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.5 é mais nova que a 9.9.
 
 ## Bom saber
 
 - Só funciona no computador, no Chrome, no Firefox ou no Zen Browser.
 - 🎮 O jogo atualizou de madrugada e parou na tela de novidades? Liga **Fechar a tela de novidades do jogo** em Regras, que ela clica em Jogar por você.
 - ⏸️ **Tudo que é automático vem PAUSADO.** Upar skill, corrigir a zona de XP e ler mochila, baú e clã sozinha só funcionam se você ligar em **Regras**.
+- 🛟 **Modo segurança:** se uma ação falhar duas vezes seguidas, ela pausa sozinha o que é automático.
+- 🐞 Deu erro? Em **Regras**, clica em **Deu problema** e cola no nosso Discord. Vai a versão e os erros, sem o seu nome.
 - Ela clica no jogo por você, e o que ela lê e aprende fica no seu computador.
 - O aviso de versão nova só consulta esta página aqui no GitHub. Nada seu é enviado.
 - Quem fez fui eu, não a equipe do Legends Idle.
@@ -156,6 +176,11 @@ PINKWARD is a free coach for [Legends Idle](https://legendsidle.lol/), for Chrom
 - 👥 **Your whole clan on one screen**, with everyone's items and score.
 - ⬆️ **Best XP zone** for each champion, and it can move them there.
 - ⏸️ **Everything automatic starts PAUSED.** Turn on what you want in **Rules**.
+- 📊 **Did the new build do better?** It compares the real XP before and after a swap, in the same zone.
+- 🔄 **Who should I put on the team?** It simulates your other champions with the items you already have.
+- 📈 **Your progress** in a chart, and a **weekly clan recap** ready to paste on Discord.
+- 🎓 **Tutorial and beginner mode.** See it again in **Rules**.
+- 🛟 **Safe mode:** if something keeps failing, everything automatic pauses. **Report a problem** copies the details for Discord.
 - 📣 **What to do now:** idle champions, potions running out, bag filling up, good drops.
 - 🎯 **Daily review and goals**, bag sorting, skill tree and a card to share.
 
@@ -192,6 +217,11 @@ PINKWARD es un coach gratis para [Legends Idle](https://legendsidle.lol/), para 
 - 👥 **Todo el clan en una pantalla**, con los objetos y la nota de cada uno.
 - ⬆️ **La mejor zona de XP** para cada campeón, y puede mandarlo allí.
 - ⏸️ **Todo lo automático empieza en PAUSA.** Activa lo que quieras en **Reglas**.
+- 📊 **¿La build nueva rindió más?** Compara la XP real de antes y después del cambio, en la misma zona.
+- 🔄 **¿A quién pongo en el equipo?** Simula tus otros campeones con los objetos que ya tienes.
+- 📈 **Tu evolución** en un gráfico, y un **resumen semanal del clan** listo para Discord.
+- 🎓 **Tutorial y modo principiante.** Puedes volver a verlo en **Reglas**.
+- 🛟 **Modo seguro:** si algo sigue fallando, lo automático se pausa. **Hubo un problema** copia los detalles para Discord.
 - 📣 **Qué hacer ahora:** campeones parados, pociones por acabarse, mochila llenándose, buenos objetos.
 - 🎯 **Resumen del día y metas**, orden de la mochila, árbol y una tarjeta para compartir.
 
