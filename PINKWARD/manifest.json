@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PINKWARD · Legends Idle",
   "short_name": "PINKWARD",
-  "version": "1.5",
+  "version": "1.6",
   "description": "Sua coach no Legends Idle: treina cada campeão do básico ao avançado, monta a build do time pelo Poder do jogo e cuida da árvore e da mochila.",
   "minimum_chrome_version": "111",
   "permissions": ["storage", "notifications", "alarms"],
