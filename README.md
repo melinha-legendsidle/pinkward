@@ -18,13 +18,25 @@ Eu sou coach de League of Legends, e queria um coach pro [Legends Idle](https://
 
 ## 🛡️ Montar build com um clique
 
-Ela olha o baú, a mochila e o que cada campeão tá vestindo, testa no próprio jogo e deixa o melhor em cada um. **Não é só sobre Poder.** Ela busca o MÁXIMO de farm sem perder muito Poder: cada 1% de Poder a menos tem que trazer pelo menos 10% de farm, e ninguém perde mais de 5%.
+Ela olha o baú, a mochila e o que cada campeão tá vestindo, faz a conta do time inteiro e mostra a troca ANTES de vestir. Só veste quando você clica em **Vestir**.
+
+Dá pra escolher entre três modos:
+
+| Modo | Regra |
+|---|---|
+| **Farm** | Cada 1% de Poder a menos tem que trazer 5% de farm. Limite: 10%. |
+| **Equilíbrio** (padrão) | Cada 1% de Poder a menos tem que trazer 10% de farm. Limite: 5%. |
+| **Poder máximo** | Só olha o Poder. |
 
 Ela também respeita os limites do jogo. Tipo a Zeri, que trava em 1,5 ataque por segundo: passou disso, mais velocidade quase não rende. E quanto mais você joga, melhor ela acerta, porque aprende com os abates por hora que o jogo mostra pra você.
 
-Você coloca seus campeões em ordem, do 1 ao 4, e o primeiro escolhe item antes dos outros. Não gostou do resultado? Clica em Desfazer.
+Você coloca seus campeões em ordem, do 1 ao 4, e o primeiro escolhe item antes dos outros. Não gostou do resultado? Clica em Desfazer, ou volta pra qualquer uma das 10 últimas montagens no histórico. O cadeado deixa um campeão fora do Montar.
 
 <p align="center"><img src="imagens/build.png" width="440" alt="A build da Irelia na PINKWARD, com o campeão no meio e os itens em volta"></p>
+
+## 🔍 Por que não esse item?
+
+Clica num item e ela mostra, em cada campeão, quanto muda de Poder e de farm e por que ele entra ou não. Em **Se eu tivesse** dá pra simular um item que você não tem, com letra e refino. Esse valor é estimado.
 
 ## 📊 A build nova rendeu mais?
 
@@ -142,7 +154,7 @@ No Firefox, baixa o ZIP novo e carrega ele no lugar do antigo.
 
 No Chrome, baixa o ZIP de novo e troca os arquivos da pasta pelos novos. Ela se recarrega sozinha, e suas regras continuam. Quem usa o GitHub Desktop só clica em **Pull origin**.
 
-Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.5 é mais nova que a 9.9.
+Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.6 é mais nova que a 9.9.
 
 ## Bom saber
 
@@ -169,7 +181,8 @@ O Discord do Hospício da Mel é aberto pra TODO MUNDO que joga.
 PINKWARD is a free coach for [Legends Idle](https://legendsidle.lol/), for Chrome, Firefox and Zen Browser. It NEVER asks for your password.
 
 - 🌎 **12 languages.** The GAME itself has to be in English, Spanish or Portuguese.
-- 🛡️ **One-click builds, for farm and not just Power.** It looks for the most farm without losing much Power: every 1% of Power lost has to bring 10% farm, 5% at most. It checks your vault, your bag and what each champion is wearing, tests items in the game itself and keeps the best ones. Didn't like it? Undo.
+- 🛡️ **One-click builds, for farm and not just Power.** It works out the whole team from your stash, your bag and what each champion is wearing, and shows the swaps before equipping. Three modes: **Farm** (up to 10% Power lost, 5% farm per 1%), **Balanced** (up to 5%, 10% farm per 1%, default) and **Max Power**. Undo, a history of the last 10 builds and a lock per champion.
+- 🔍 **Why not this item?** Power and farm change per champion, and the reason it goes in or not. **If I had one** simulates an item you don't own (estimated).
 - 🔨 **What's worth refining:** which item, for which champion and up to what number, with a button that takes it to Ornn. You make the final click.
 - 💯 **Build score, 0 to 100**, compared to the best possible build. A 30 is normal, 100 is everything at SSS +10.
 - 🏆 **Item tier list**, overall or for one champion.
@@ -210,7 +223,8 @@ Found a bug? Come to [our Discord](https://discord.gg/hFtCZCgKud). English is we
 
 PINKWARD es un coach gratis para [Legends Idle](https://legendsidle.lol/), para Chrome, Firefox y Zen Browser. NUNCA pide tu contraseña.
 
-- 🛡️ **Builds con un clic.** Mira el baúl, la mochila y lo que lleva cada campeón, prueba los objetos en el propio juego y deja los mejores. ¿No te gustó? Deshacer.
+- 🛡️ **Builds con un clic.** Calcula el equipo entero con el baúl, la mochila y lo que lleva cada campeón, y muestra los cambios antes de equipar. Tres modos: **Farmeo** (hasta 10% menos de Poder, 5% de farmeo por cada 1%), **Equilibrio** (hasta 5%, 10% por cada 1%, por defecto) y **Poder máximo**. Deshacer, historial de las 10 últimas builds y candado por campeón.
+- 🔍 **¿Por qué no este objeto?** Cambio de Poder y farmeo por campeón, y el motivo. **Si lo tuviera** simula un objeto que no tienes (estimado).
 - 🔨 **Qué vale la pena refinar:** qué objeto, para qué campeón y hasta qué número, con un botón que lo lleva a Ornn. El último clic es tuyo.
 - 💯 **Nota de la build, de 0 a 100**, comparada con la mejor build posible. Un 30 es normal, el 100 es todo en SSS +10.
 - 🏆 **Tier list de objetos**, general o para un solo campeón.
