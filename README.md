@@ -154,7 +154,7 @@ No Firefox, baixa o ZIP novo e carrega ele no lugar do antigo.
 
 No Chrome, baixa o ZIP de novo e troca os arquivos da pasta pelos novos. Ela se recarrega sozinha, e suas regras continuam. Quem usa o GitHub Desktop só clica em **Pull origin**.
 
-Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.6 é mais nova que a 9.9.
+Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.7 é mais nova que a 9.9.
 
 ## Bom saber
 

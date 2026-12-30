@@ -1,18 +1,18 @@
 {
- "chrome": "1.6",
- "firefox": "1.6",
+ "chrome": "1.7",
+ "firefox": "1.7",
  "novo": {
-  "pt": "Prévia antes de vestir, 3 modos de build e correções no Montar build.",
-  "en": "Preview before equipping, 3 build modes and Equip build fixes.",
-  "es": "Vista previa antes de equipar, 3 modos de build y correcciones en Armar build.",
-  "fr": "Aperçu avant d'équiper, 3 modes de build et corrections.",
-  "de": "Vorschau vor dem Anlegen, 3 Build-Modi und Korrekturen.",
-  "tr": "Giymeden önce önizleme, 3 build modu ve düzeltmeler.",
-  "ru": "Предпросмотр перед надеванием, 3 режима билда и исправления.",
-  "zh": "装备前预览、3 种出装模式及修复。",
-  "ja": "装備前のプレビュー、3つのビルドモード、修正。",
-  "ko": "장착 전 미리 보기, 빌드 모드 3가지, 수정 사항.",
-  "vi": "Xem trước khi mặc, 3 chế độ build và sửa lỗi.",
-  "id": "Pratinjau sebelum dipakai, 3 mode build, dan perbaikan."
+  "pt": "Passivas e árvore entram na conta da build, Arruma tudo e O que caçar agora.",
+  "en": "Passives and tree count in builds, Fix everything and What to hunt now.",
+  "es": "Pasivas y árbol cuentan en la build, Arregla todo y Qué cazar ahora.",
+  "fr": "Passifs et arbre comptés dans la build, Tout ranger et Quoi chasser maintenant.",
+  "de": "Passive und Baum zählen im Build, Alles erledigen und Was du jetzt jagen solltest.",
+  "tr": "Pasifler ve ağaç build hesabında, Her şeyi düzenle ve Şimdi ne avlamalı.",
+  "ru": "Пассивки и дерево учитываются в билде, «Навести порядок» и «За чем охотиться».",
+  "zh": "出装计入被动和天赋树，新增一键整理和现在该刷什么。",
+  "ja": "ビルド計算にパッシブとツリーを追加。まとめて整える、今狙うべき装備。",
+  "ko": "빌드 계산에 패시브와 트리 반영, 한 번에 정리, 지금 노릴 아이템.",
+  "vi": "Build tính cả nội tại và cây, Sắp xếp tất cả và Nên săn gì bây giờ.",
+  "id": "Pasif dan pohon masuk hitungan build, Bereskan semua dan Apa yang diburu sekarang."
  }
 }
