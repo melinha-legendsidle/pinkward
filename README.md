@@ -16,7 +16,9 @@ Eu sou coach de League of Legends, e queria um coach pro [Legends Idle](https://
 
 ## 🛡️ Montar build com um clique
 
-Ela olha o baú, a mochila e o que cada campeão tá vestindo, testa no próprio jogo e deixa o melhor em cada um. O conjunto da wiki tem preferência, mas se ele custar Poder demais, vai o item mais forte. Troca pequena ela nem faz: só vale a partir de 100 de Poder.
+Ela olha o baú, a mochila e o que cada campeão tá vestindo, testa no próprio jogo e deixa o melhor em cada um. Cada item ganha uma nota que junta **Poder e farm**, e troca que baixa o Poder do jogo não passa.
+
+Ela também respeita os limites do jogo. Tipo a Zeri, que trava em 1,5 ataque por segundo: passou disso, mais velocidade quase não rende. E quanto mais você joga, melhor ela acerta, porque aprende com os abates por hora que o jogo mostra pra você.
 
 Você coloca seus campeões em ordem, do 1 ao 4, e o primeiro escolhe item antes dos outros. Não gostou do resultado? Clica em Desfazer.
 
@@ -26,7 +28,7 @@ Você coloca seus campeões em ordem, do 1 ao 4, e o primeiro escolhe item antes
 
 Tem item no baú que não entra na build AGORA, mas entraria com uns refinos. Ela mostra qual é, pra qual campeão, no lugar de quê e **até quanto refinar**. Tipo: "refina até +6, +104 de Poder".
 
-Até o +7 o número fica verde, porque a falha não tira nível. Do +8 em diante fica laranja, porque aí cada falha tira um.
+Até o +7 o número fica verde, porque a falha não tira nível. Do +8 em diante fica laranja, porque aí cada falha tira um, e ela só mostra se o ouro compensar MESMO.
 
 O botão **Refinar** pega o item no baú, leva até o Ornn e deixa na bigorna. Quem clica pra gastar o ouro é você. Chegou no número, ele sai da lista.
 
@@ -52,7 +54,7 @@ E tem o **Quem precisa disso?**. Sobrou um lendário? Ela fala pra quem do clã 
 
 ## ⬆️ Todo mundo na zona certa
 
-Ela vê no Mapa onde cada campeão ganha mais XP e manda ele pra lá. Trocou de zona na mão? Ela não mexe por 1 hora. Quer deixar alguém farmando item? "Deixar quieto" e pronto.
+Ela vê no Mapa onde cada campeão ganha mais XP e manda ele pra lá, se você ligar isso nas Regras. Trocou de zona na mão? Ela não mexe por 1 hora. Quer deixar alguém farmando item? "Deixar quieto" e pronto.
 
 Se você tá atrás de um item específico, escolhe ele e ela manda o campeão caçar onde cai.
 
@@ -120,13 +122,13 @@ No Firefox, baixa o ZIP novo e carrega ele no lugar do antigo.
 
 No Chrome, baixa o ZIP de novo e troca os arquivos da pasta pelos novos. Ela se recarrega sozinha, e suas regras continuam. Quem usa o GitHub Desktop só clica em **Pull origin**.
 
-Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.2 é mais nova que a 9.9.
+Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.3 é mais nova que a 9.9.
 
 ## Bom saber
 
 - Só funciona no computador, no Chrome, no Firefox ou no Zen Browser.
-- A correção de zona de XP já vem LIGADA. Quer escolher na mão? Desliga em Regras.
-- Ela clica no jogo por você, e o que ela lê fica no seu computador.
+- ⏸️ **Tudo que é automático vem PAUSADO.** Upar skill, corrigir a zona de XP e ler mochila, baú e clã sozinha só funcionam se você ligar em **Regras**.
+- Ela clica no jogo por você, e o que ela lê e aprende fica no seu computador.
 - O aviso de versão nova só consulta esta página aqui no GitHub. Nada seu é enviado.
 - Quem fez fui eu, não a equipe do Legends Idle.
 - ⏸️ A parte do Mercado está pausada por enquanto.
@@ -148,7 +150,8 @@ PINKWARD is a free coach for [Legends Idle](https://legendsidle.lol/), for Chrom
 - 💯 **Build score, 0 to 100**, compared to the best possible build. A 30 is normal, 100 is everything at SSS +10.
 - 🏆 **Item tier list**, overall or for one champion.
 - 👥 **Your whole clan on one screen**, with everyone's items and score.
-- ⬆️ **Best XP zone** for each champion, and it moves them there. You can turn this off in Rules.
+- ⬆️ **Best XP zone** for each champion, and it can move them there.
+- ⏸️ **Everything automatic starts PAUSED.** Turn on what you want in **Rules**.
 - 📣 **What to do now:** idle champions, potions running out, bag filling up, good drops.
 - 🎯 **Daily review and goals**, bag sorting, skill tree and a card to share.
 
@@ -183,7 +186,8 @@ PINKWARD es un coach gratis para [Legends Idle](https://legendsidle.lol/), para 
 - 💯 **Nota de la build, de 0 a 100**, comparada con la mejor build posible. Un 30 es normal, el 100 es todo en SSS +10.
 - 🏆 **Tier list de objetos**, general o para un solo campeón.
 - 👥 **Todo el clan en una pantalla**, con los objetos y la nota de cada uno.
-- ⬆️ **La mejor zona de XP** para cada campeón, y lo manda allí. Se puede apagar en Reglas.
+- ⬆️ **La mejor zona de XP** para cada campeón, y puede mandarlo allí.
+- ⏸️ **Todo lo automático empieza en PAUSA.** Activa lo que quieras en **Reglas**.
 - 📣 **Qué hacer ahora:** campeones parados, pociones por acabarse, mochila llenándose, buenos objetos.
 - 🎯 **Resumen del día y metas**, orden de la mochila, árbol y una tarjeta para compartir.
 
