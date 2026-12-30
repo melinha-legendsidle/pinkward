@@ -1,5 +1,7 @@
 "use strict";
-const PW_IRELIA = false; // Irelia: ao acertar na frente (Guinsoo primeiro), gastando no máximo 3% de Poder. false: não existe.
+const PW_IRELIA = false;
+// Na versão pública, tudo que ela faz sozinha começa pausado. Cada pessoa liga o que quiser nas Regras.
+const PW_PAUSA = true; // Irelia: ao acertar na frente (Guinsoo primeiro), gastando no máximo 3% de Poder. false: não existe.
 const PW_MERCADO = false; // false: Mercado pausado. Não olha preço, não avisa, não abre e não prepara venda.
 // Contas da PINKWARD. Nada aqui mexe na página, então dá pra testar fora do jogo.
 const PW = (() => {
@@ -23,7 +25,7 @@ const PW = (() => {
     const r = m[3] || "", rn = norm(r), z = ZN.filter(x => rn.includes(x.k)).sort((a, b) => b.n.length - a.n.length)[0], v = /vida em (\d+)%/.exec(r);
     return { id, nivel: +m[2], zona: z ? z.n : "", cacando: /caçando/i.test(r), vida: v ? +v[1] : null };
   }
-  const zonaDe = n => ZN.filter(z => z.de <= n && z.abre <= n).pop() || ZN[0], parteXp = (n, z) => n <= z.ate ? 100 : Math.max(10, 100 - 2 * (n - z.ate));
+  const zonaDe = n => ZN.filter(z => z.de <= n && z.abre <= n).pop() || ZN[0], parteXp = (n, z) => n <= z.ate ? 100 : Math.max(10, 100 - 5 * (n - z.ate));
   function conselho(c) {
     const z = ZN.find(x => x.n === c.zona), i = zonaDe(c.nivel);
     if (!c.cacando) return { t: "ruim", titulo: "Está parado", texto: Lx`Manda caçar em ${i.n}.`, z: i.n };

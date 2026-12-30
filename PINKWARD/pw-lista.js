@@ -131,6 +131,67 @@ const PWA = (() => {
   }
   return { contato, aoAcertar, CONTATO };
 })();
+/* ---------- farm ----------
+   Quanto cada item ajuda a limpar bando, com os pontos de quebra do jogo (wiki, 29/12/2026):
+   velocidade de ataque acima de 2 vale metade; crítico de item vale 25% em quem não é de crítico; penetração que sobra dá 0,15% por ponto;
+   efeito que só pega em elite e chefe quase não conta; defesa conta pouco. */
+const PWF = (() => {
+  const { I, C } = PW, CRIT = new Set(["draven", "ezreal", "twitch", "yasuo", "yone", "zeri"]), DOBRA = new Set(["yasuo", "yone"]);
+  /* Os 19 campeões, com as habilidades no nível máximo (páginas de campeão da wiki, 29/12/2026).
+     [quanto o ataque básico conta, ataques a mais por segundo, ataques por segundo de base, multiplicador das habilidades,
+      habilidades: dano fixo, % do ataque, % do poder, % da vida dele, recarga, monstros, 1 = só o ataque que vem de item, % da vida do alvo] */
+  const KIT = {
+    ahri: [.5, 0, .76, 2.2, [[270, 0, 1, 0, 7, 3], [240, 0, .8, 0, 5, 1], [240, 0, .85, 0, 12, 1]]],
+    "aurelion-sol": [.5, 0, .7, 2.2, [[230, 0, .65, 0, 8, 1], [131, 0, .25, 0, .6, 1]]],
+    braum: [.5, 0, .99, 2.2, [[255, 0, 0, .025, 6, 1], [215, 0, 0, 0, 4, 1]]],
+    darius: [.5, 0, .7, 2.6, [[170, 1.4, 0, 0, 4, 3], [0, .6, 0, 0, 5, 1], [100, .8, 0, 0, 1.25, 2, 1]]],
+    draven: [1, 0, .79, 1, [[60, 1.15, 0, 0, 2.5, 1, 1], [215, .5, 0, 0, 12, 2, 1]]],
+    ezreal: [1, 0, .95, 1, [[120, 1.3, .4, 0, 3.3, 1], [300, 1.15, 1, 0, 6, 1, 1], [280, .6, .75, 0, 10, 1, 1]]],
+    galio: [.5, 0, .74, 2.4, [[210, 0, .7, 0, 7, 3, 0, .08], [126, 1, .4, 0, 3, 3], [180, 0, .9, 0, 14, 3], [192, 0, .8, 0, 7, 2]]],
+    garen: [.5, 0, .75, 2.6, [[150, 1.5, 0, 0, 8, 1], [112, 3.64, 0, 0, 6, 3]]],
+    irelia: [.5, .2, .76, 2.6, [[85, .8, 0, 0, 5, 1], [150, 1.2, 1.5, 0, 12, 2], [230, 0, 1, 0, 10, 2], [30, .1, 0, 0, 1, 1, 1]]],
+    katarina: [.5, 0, .77, 2.6, [[220, 0, .4, 0, 7, 3], [60, .4, .25, 0, 5, 1], [400, .6, 1, 0, 5, 3, 1]]],
+    locke: [.5, 0, .81, 2, [[397, 0, 2.07, 0, 6, 1], [220, 0, .9, 0, 10, 2], [44, 0, .1, 0, 1, 1]]],
+    lulu: [.5, 0, .73, 2.2, [[300, 0, .75, 0, 7, 2], [230, 0, .5, 0, 8, 1], [129, 0, .15, 0, 1.2, 1]]],
+    lux: [.5, 0, .78, 2.2, [[240, 0, .75, 0, 10, 2], [265, 0, .8, 0, 8, 3], [219, 0, .35, 0, 5, 2]]],
+    singed: [.5, 0, .78, 2.4, [[60, 0, .425, 0, 1, 3], [90, 0, .55, 0, 8, 1, 0, .08]]],
+    sion: [.5, 0, .75, 2.4, [[350, 2.4, 0, 0, 6, 3], [140, 0, .4, 0, 11, 3, 0, .14], [205, 0, .55, 0, 8, 2]]],
+    twitch: [1, 0, .79, 1, [[30, 0, .18, 0, 1, 2], [270, 2.1, .35, 0, 8, 3, 1]]],
+    yasuo: [1, .4, .83, 1, [[120, 1, 0, 0, 2, 2, 1], [130, .2, .6, 0, 1.5, 1, 1]]],
+    yone: [1, .4, .75, 1, [[125, 1.05, 0, 0, 2.2, 1.5], [50, 0, 0, 0, 10, 3, 0, .12]]],
+    zeri: [1.1, 0, .73, 1, [[190, 1, .5, 0, 8, 1], [160, 0, 1.1, 0, 6, 1, 0, .11]]]
+  }, forca = {};
+  const esc = n => Math.exp(Math.log(1621) * ((Math.max(1, n) - 1) / 999) ** 1.08), adB = n => (n < 20 ? 53 + (n - 1) * 2.25 : Math.min(120, 96 + (n - 20) * .09)) * esc(n), hpB = n => (n < 20 ? 590 + (n - 1) * 54 : 1630 + Math.min(180, (n - 20) * 1)) * esc(n);
+  const NM = [["Dano de ataque", "ad"], ["Poder de habilidade", "ap"], ["Força adaptativa", "ada"], ["Velocidade de ataque", "as"], ["Chance de crítico", "cr"], ["Dano crítico", "dc"], ["Aceleração de habilidade", "ah"], ["Letalidade", "le"], ["Penetração de armadura", "pa"], ["Penetração mágica", "pm"], ["Vida", "hp"], ["Velocidade de movimento", "ms"], ["Vampirismo universal", "vu"], ["Roubo de vida", "rv"]];
+  const memo = new Map(), atr = (x, n) => { const k = [x.id, x.l, x.r || 0, x.f || 0, n].join(); if (!memo.has(k)) { if (memo.size > 4000) memo.clear(); const o = {}; for (const [nm, v, pc] of PWT_L.atrib(x.id, x.l, x.r || 0, x.f || 0, n)) { const q = NM.find(z => z[0] === nm); if (q) o[q[1] + (pc && (q[1] === "pm" || q[1] === "ms") ? "p" : "")] = v; } memo.set(k, o); } return memo.get(k); };
+  const soma = (l, n) => { const s = {}; for (const x of l) { const a = atr(x, n); for (const k in a) s[k] = (s[k] || 0) + a[k]; } return s; };
+  // Quantos ataques por segundo contam: os 2 primeiros inteiros, o resto pela metade.
+  const TRAVA = { zeri: 1.5 }, ataques = (as, id) => { const v = (KIT[id] || KIT.ahri)[2] * (1 + as / 100), q = TRAVA[id]; return { v, q, vale: q ? Math.min(q, v) + Math.max(0, v - q) * .25 : v > 2 ? 2 + (v - 2) / 2 : v }; };
+  /* Limpar um bando, golpe a golpe: o que passa da vida do monstro se perde, então 10% a mais de dano só ajuda se tirar um golpe da conta.
+     Vida, armadura e tamanho do bando por zona (wiki, 29/12/2026). [vida no nível de baixo, no de cima, armadura, resistência, quantos]. FORCA e ANDAR saíram dos abates por hora que o Mapa do jogo mostra. */
+  const BICHO = { "Rota do Meio": [[2331, 13200, 3, 0, 3], [1231, 6949, 0, 0, 3]], "Krugs · Azul": [[8150, 10100, 42, 42, 1], [2119, 2636, 20, 20, 1], [362, 451, 20, 20, 6]], "Lobos · Azul": [[16300, 13000, 42, 42, 1], [2956, 2346, 20, 20, 2]], "Acuâminas · Azul": [[16900, 16200, 42, 42, 1], [2044, 1959, 20, 20, 5]], "Rubrivira · Azul": [[31000, 16000, 42, 42, 1], [6222, 3214, 20, 20, 2]], "Rota Superior": [[20300, 31700, 8, 0, 3], [9280, 14500, 0, 0, 3]], "Gromp · Azul": [[34900, 31500, 42, 42, 1], [4533, 4095, 42, 42, 2]], "Azuporã · Azul": [[66900, 52600, 42, 42, 1], [13100, 10300, 20, 20, 2]] };
+  const FORCA = 2, ANDAR = 4, tm = new Map(), noNivel = n => (PW.ZN.filter(z => z.de <= n && BICHO[z.n]).pop() || { n: "Krugs · Azul" }).n;
+  function bando(z, n) { const q = PW.ZN.find(y => y.n === z), k = BICHO[z] ? z : noNivel(n), y = PW.ZN.find(w => w.n === k), l = BICHO[k], p = Math.min(1, Math.max(0, (n - y.de) / (y.ate - y.de))), x = q && !BICHO[z] || n > y.ate + 20 ? esc(n) / esc(y.ate) : 1; return l.flatMap(([a, b, ar, rm, m]) => Array.from({ length: m }, () => [(a + (b - a) * p) * x, ar, rm])); }
+  // Segundos pra matar o bando inteiro.
+  function tempo(id, n, l, z, fo) {
+    const s = soma(l, n), g = k => s[k] || 0, K = KIT[id] || KIT.ahri, e = esc(n); let ad = adB(n) + g("ad"), ap = g("ap"); if (g("ada")) ap > g("ad") ? ap += g("ada") : ad += g("ada") * .6;
+    const cr = g("cr") / 100 * (DOBRA.has(id) ? 2 : CRIT.has(id) ? 1 : .25), mc = 1 + Math.min(1, cr) * (.75 + g("dc") / 100 + Math.max(0, cr - 1) * .5), hp = hpB(n) + g("hp"), as = ataques(g("as"), id).vale, ah = 1 + g("ah") / 100, hm = K[3], so = ad - adB(n), FO = fo || forca[id] || FORCA, passa = (r, pc, fx) => { const q = r * (1 - Math.min(.8, pc / 100)); return 100 / (100 + Math.max(0, q - fx)) * (1 + Math.max(0, fx - q) * .0015); };
+    const F = [{ p: 1 / as, a: ad * mc * K[0], m: 0, n: 1, t: .2 }]; if (K[1]) F.push({ p: 1 / K[1], a: ad * mc * K[0], m: 0, n: 1, t: .4 }); for (const [f, a, p, h, cd, m, bo, tv] of K[4]) { const v = f * e + h * hp; F.push({ p: cd / ah, tv: (tv || 0), a: hm * (a * (bo ? so : ad) + (a > p ? v : 0)), m: hm * (p * ap + (a > p ? 0 : v)), n: Math.max(1, Math.round(m)), t: .3 }); }
+    const base = bando(z, n), pa = g("pa"), le = g("le"), pp = g("pmp"), pm = g("pm"); let tot = 0; for (const hv of [.92, 1, 1.08]) { const M = base.map(([v, ar, rm]) => [v * hv / FO, passa(ar, pa, le), passa(rm, pp, pm), Math.min(v * hv, 1200 * e) / FO]).sort((a, b) => a[0] - b[0]), L = F.map(x => ({ ...x })); let c = 0, i = 0; while (M.length && i++ < 400) { let x = L[0]; for (const y of L) if (y.t < x.t) x = y; c = x.t; x.t += x.p; for (let j = 0; j < Math.min(x.n, M.length); j++) M[j][0] -= x.a * M[j][1] + x.m * M[j][2] + (x.tv ? x.tv * M[j][3] * M[j][2] : 0); for (let j = M.length - 1; j >= 0; j--) if (M[j][0] <= 0) M.splice(j, 1); } tot += c; } return tot / 3;
+  }
+  function dano(id, n, l, z) {
+    const k = [id, n, z, forca[id] || 0, ...l.map(x => x.id + x.l + (x.r || 0) + "f" + (x.f || 0)).sort()].join("|"); if (tm.has(k)) return tm.get(k); const s = soma(l, n), g = q => s[q] || 0, v = -Math.log(tempo(id, n, l, z) + ANDAR / (1 + (g("ms") / 330 + g("msp") / 100))) + .04 * Math.log(hpB(n) + g("hp")) + .1 * Math.min(.3, (g("vu") + g("rv")) / 100 * .4); if (tm.size > 5000) tm.clear(); tm.set(k, v); return v;
+  }
+  // Efeito do item: 1 = dano que pega sempre, 1,2 = pega o bando todo, 0,25 = só em elite e chefe, 0,1 = defesa.
+  const BANDO = new Set("statikk-shiv ionic-spark ravenous-hydra titanic-hydra profane-hydra stridebreaker sunfire-aegis hollow-radiance liandrys-torment blackfire-torch hextech-rocketbelt ludens-echo malignance unending-despair turbo-chemtank demonic-embrace hellfire-hatchet detonation-orb iceborn-gauntlet navori-flickerblade".split(" ")), CHEFE = new Set("eclipse endless-hunger imperial-mandate knights-vow".split(" ")), DEFESA = new Set("adaptive-helm armored-advance chainlaced-crushers fimbulwinter kaenic-rookern maw-of-malmortius protoplasm-harness redemption thornmail wordless-promise winters-approach deaths-dance banshees-veil force-of-nature warmogs-armor celestial-opposition plated-steelcaps mercurys-treads crown-of-the-shattered-queen edge-of-night frozen-heart gargoyle-stoneplate guardian-angel immortal-shieldbow jaksho-the-protean locket-of-the-iron-solari mercurial-scimitar mikaels-blessing moonstone-renewer radiant-virtue randuins-omen shield-of-molten-stone spectral-cutlass spirit-of-the-ancient-golem spirit-visage zhonyas-hourglass bloodthirster hemomancers-helm athenes-unholy-grail diadem-of-songs echoes-of-helia cloak-of-starry-night frozen-mallet soul-shroud".split(" ")), ANDA = new Set("mobility-boots symbiotic-soles synchronized-souls boots-of-swiftness trailblazer youmuus-ghostblade zephyr phantom-dancer dead-mans-plate shurelyas-battlesong steraks-gage".split(" "));
+  const peso = id => BANDO.has(id) ? 1.2 : CHEFE.has(id) ? .25 : DEFESA.has(id) ? .1 : ANDA.has(id) ? .4 : I[id][5] ? 1 : 0;
+  // O que já está no limite nesse corpo.
+  function quebras(id, n, l, z) { const s = soma(l, n), a = ataques(s.as || 0, id), r = []; { const q = tempo(id, n, l, z); if (q < ANDAR * .75) r.push({ t: "anda", v: Math.max(1, Math.round(q)) }); } if (a.q ? a.v > a.q + .05 : a.v >= 2) r.push({ t: a.q ? "trava" : "as", v: Math.round(a.v * 10) / 10 }); const cr = (s.cr || 0) * (DOBRA.has(id) ? 2 : 1); if (CRIT.has(id) && cr > 100) r.push({ t: "cr", v: Math.round(cr) }); if (!CRIT.has(id) && (s.cr || 0) >= 20) r.push({ t: "cr25", v: Math.round(s.cr) }); if ((s.le || 0) > 34 * (1 - (s.pa || 0) / 100) + 4) r.push({ t: "le", v: Math.round(s.le) }); return r; }
+  /* Aprende com o jogo da própria pessoa: o jogo mostra quantos monstros o campeão abate por hora, e a força da conta se ajusta até bater.
+     Fica guardado só no navegador dela. Nada é enviado. */
+  function aprende(id, n, l, z, porHora) { if (!BICHO[z] || !(porHora > 20)) return null; const T = 3600 * bando(z, n).length / porHora; if (T > 120) return null; let a = .3, b = 10; for (let i = 0; i < 16; i++) { const m = Math.sqrt(a * b); if (tempo(id, n, l, z, m) + ANDAR > T) a = m; else b = m; } return { q: Math.round(Math.sqrt(a * b) * 100) / 100, T: Math.round(T * 10) / 10 }; }
+  return { dano, peso, quebras, tempo, aprende, forca };
+})();
 /* ---------- código de build ----------
    PINK1.nome.campeão.campeão.conferência. Só letra, número, ponto, hífen e igual, pra colar em qualquer chat. O que não reconhecer fica de fora. */
 const PWC = (() => {
