@@ -1,9 +1,18 @@
 {
- "chrome": "1.3.1",
- "firefox": "1.3.1",
+ "chrome": "1.4",
+ "firefox": "1.4",
  "novo": {
-  "pt": "Correção urgente: a build não troca mais Poder demais por farm. Cada 1% de Poder precisa trazer 10% de farm. Atualiza e monta de novo.",
-  "en": "Urgent fix: builds no longer trade too much Power for farm. Every 1% of Power must bring 10% farm. Update and equip again.",
-  "es": "Corrección urgente: la build ya no cambia demasiado Poder por farmeo. Cada 1% de Poder debe traer 10% de farmeo. Actualiza y arma otra vez."
+  "pt": "12 idiomas! E montar build agora busca o máximo de farm sem perder muito Poder, no máximo 5%.",
+  "en": "12 languages! And Equip build now looks for the most farm without losing much Power, 5% at most.",
+  "es": "¡12 idiomas! Y armar build ahora busca el máximo de farmeo sin perder mucho Poder, 5% como máximo.",
+  "fr": "Maintenant en français ! Le jeu doit rester en anglais.",
+  "de": "Jetzt auf Deutsch! Das Spiel muss auf Englisch bleiben.",
+  "tr": "Artık Türkçe! Oyun İngilizce kalmalı.",
+  "ru": "Теперь на русском! Игра должна оставаться на английском.",
+  "zh": "现已支持中文！游戏需保持英文。",
+  "ja": "日本語に対応！ゲームは英語のままで。",
+  "ko": "이제 한국어를 지원해요! 게임은 영어로 두세요.",
+  "vi": "Đã có tiếng Việt! Game cần để tiếng Anh.",
+  "id": "Kini berbahasa Indonesia! Game harus tetap bahasa Inggris."
  }
 }

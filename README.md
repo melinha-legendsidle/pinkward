@@ -9,14 +9,16 @@ Sabe quando você abre a mochila, tem dez lendários lá dentro e você não faz
 
 Eu sou coach de League of Legends, e queria um coach pro [Legends Idle](https://legendsidle.lol/) também. Alguém que olhasse o time e falasse "esse item é melhor pra Irelia, e o Galio tá na zona errada". O nome vem da sentinela rosa do LoL, por isso ela é um olho no topo da tela.
 
-É uma extensão pra Chrome, Firefox e Zen Browser, é de graça e NÃO pede senha. Funciona em **português, inglês e espanhol**.
+É uma extensão pra Chrome, Firefox e Zen Browser, é de graça e NÃO pede senha. A tela dela funciona em **12 idiomas**.
+
+> 🌎 **Playing in another language?** PINKWARD speaks Français, Deutsch, Türkçe, Русский, 中文, 日本語, 한국어, Tiếng Việt and Bahasa Indonesia, but it **only works perfectly if the GAME is in ENGLISH**.
 
 ## [⬇️ BAIXAR PRO CHROME](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD.zip)
 ## [🦊 BAIXAR PRO FIREFOX E ZEN](https://github.com/melinha-legendsidle/pinkward/releases/latest/download/PINKWARD-FIREFOX.zip)
 
 ## 🛡️ Montar build com um clique
 
-Ela olha o baú, a mochila e o que cada campeão tá vestindo, testa no próprio jogo e deixa o melhor em cada um. Cada item ganha uma nota que junta **Poder e farm**, e o Poder só cai se o farm pagar: cada 1% de Poder tem que trazer pelo menos 10% de farm, e ninguém perde mais de 2%.
+Ela olha o baú, a mochila e o que cada campeão tá vestindo, testa no próprio jogo e deixa o melhor em cada um. **Não é só sobre Poder.** Ela busca o MÁXIMO de farm sem perder muito Poder: cada 1% de Poder a menos tem que trazer pelo menos 10% de farm, e ninguém perde mais de 5%.
 
 Ela também respeita os limites do jogo. Tipo a Zeri, que trava em 1,5 ataque por segundo: passou disso, mais velocidade quase não rende. E quanto mais você joga, melhor ela acerta, porque aprende com os abates por hora que o jogo mostra pra você.
 
@@ -80,11 +82,11 @@ Cada campeão tem uma lista de itens, do melhor pro menos importante, e você po
 
 Quer que ela gaste os pontos sozinha? Liga em Regras. Vem DESLIGADO.
 
-## 🌎 Três idiomas
+## 🌎 12 idiomas
 
-Na primeira vez que abre, ela pergunta o idioma: português, English ou Español. Mudou de ideia? Troca em Regras.
+Na primeira vez que abre, ela pergunta o idioma: português, inglês, espanhol, francês, alemão, turco, russo, chinês, japonês, coreano, vietnamita ou indonésio. Mudou de ideia? Troca em Regras.
 
-O jogo pode estar em qualquer um dos três também, não precisa ser o mesmo da PINKWARD.
+⚠️ Ela só consegue LER o jogo em **português, inglês ou espanhol**. Nos outros idiomas, deixa o JOGO em inglês. A tela dela continua no seu idioma.
 
 ## 🖼️ Um card pra postar
 
@@ -122,11 +124,12 @@ No Firefox, baixa o ZIP novo e carrega ele no lugar do antigo.
 
 No Chrome, baixa o ZIP de novo e troca os arquivos da pasta pelos novos. Ela se recarrega sozinha, e suas regras continuam. Quem usa o GitHub Desktop só clica em **Pull origin**.
 
-Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.3.1 é mais nova que a 9.9.
+Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.4 é mais nova que a 9.9.
 
 ## Bom saber
 
 - Só funciona no computador, no Chrome, no Firefox ou no Zen Browser.
+- 🎮 O jogo atualizou de madrugada e parou na tela de novidades? Liga **Fechar a tela de novidades do jogo** em Regras, que ela clica em Jogar por você.
 - ⏸️ **Tudo que é automático vem PAUSADO.** Upar skill, corrigir a zona de XP e ler mochila, baú e clã sozinha só funcionam se você ligar em **Regras**.
 - Ela clica no jogo por você, e o que ela lê e aprende fica no seu computador.
 - O aviso de versão nova só consulta esta página aqui no GitHub. Nada seu é enviado.
@@ -145,7 +148,8 @@ O Discord do Hospício da Mel é aberto pra TODO MUNDO que joga.
 
 PINKWARD is a free coach for [Legends Idle](https://legendsidle.lol/), for Chrome, Firefox and Zen Browser. It NEVER asks for your password.
 
-- 🛡️ **One-click builds.** It checks your vault, your bag and what each champion is wearing, tests items in the game itself and keeps the best ones. Didn't like it? Undo.
+- 🌎 **12 languages.** The GAME itself has to be in English, Spanish or Portuguese.
+- 🛡️ **One-click builds, for farm and not just Power.** It looks for the most farm without losing much Power: every 1% of Power lost has to bring 10% farm, 5% at most. It checks your vault, your bag and what each champion is wearing, tests items in the game itself and keeps the best ones. Didn't like it? Undo.
 - 🔨 **What's worth refining:** which item, for which champion and up to what number, with a button that takes it to Ornn. You make the final click.
 - 💯 **Build score, 0 to 100**, compared to the best possible build. A 30 is normal, 100 is everything at SSS +10.
 - 🏆 **Item tier list**, overall or for one champion.
