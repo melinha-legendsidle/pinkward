@@ -41,7 +41,7 @@ async function verNova(ja) {
   if (!ja) { const { pw } = await chrome.storage.local.get("pw"); if (pw && pw.regras && pw.regras.novaV === false) return a; }
   let n; try {
     const r = await fetch(AVISO, { cache: "no-store", credentials: "omit" }); if (!r.ok) throw r.status; const j = await r.json(), v = j && j[QUAL]; if (typeof v !== "string" || !/^\d{1,4}(\.\d{1,4}){1,3}$/.test(v)) throw "formato";
-    const o = j.novo || {}, tx = {}; for (const l of ["pt", "en", "es"]) if (typeof o[l] === "string") tx[l] = o[l].slice(0, 160); n = { v, tx, em: Date.now() };
+    const o = j.novo || {}, tx = {}; for (const l of ["pt", "en", "es", "fr", "de", "tr", "ru", "zh", "ja", "ko", "vi", "id"]) if (typeof o[l] === "string") tx[l] = o[l].slice(0, 160); n = { v, tx, em: Date.now() };
   } catch { n = { ...(a || {}), em: Date.now(), falhou: true }; }
   await chrome.storage.local.set({ pwVer: n }); return n;
 }

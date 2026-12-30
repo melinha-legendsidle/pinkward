@@ -12,7 +12,7 @@ const PW = (() => {
   const FEM = /^(zeri|irelia|lux|ahri|katarina|lulu)$/, ge = (id, t) => PWI.lg !== "pt" ? Tx(t) : FEM.test(id) && t ? t.replace(/(^|[^a-zà-ÿ])([Ee])le(?![a-zà-ÿ])/g, "$1$2la").replace(/(^|[^a-zà-ÿ])([DdNn])ele(?![a-zà-ÿ])/g, "$1$2ela") : t;
   const PORNOME = {}; for (const k in I) PORNOME[norm(I[k][0])] = k;
   const CAMPNOME = {}; for (const k in C) CAMPNOME[norm(C[k].n)] = k;
-  const SUF = { pt: [" bi", " mi", " mil"], en: ["B", "M", "K"], es: [" B", " M", " k"] }[PWI.lg];
+  const SUF = { pt: [" bi", " mi", " mil"], en: ["B", "M", "K"], es: [" B", " M", " k"] }[PWI.lg] || ["B", "M", "K"];
   const inteiro = n => Math.round(n).toLocaleString(PWI.LOC);
   const curto = n => { if (n === null || n === undefined || !isFinite(n)) return "?"; const f = (x, s) => x.toLocaleString(PWI.LOC, { maximumFractionDigits: x < 10 ? 2 : x < 100 ? 1 : 0 }) + s; return n >= 1e9 ? f(n / 1e9, SUF[0]) : n >= 1e6 ? f(n / 1e6, SUF[1]) : n >= 1e4 ? f(n / 1e3, SUF[2]) : inteiro(n); };
   const numero = s => { const m = /([\d.]+(?:,\d+)?)\s*(bi|mi(?!l)|mil|k)?/i.exec(String(s)); if (!m) return 0; const u = (m[2] || "").toLowerCase(); return parseFloat(m[1].replace(/\./g, "").replace(",", ".")) * (u === "bi" ? 1e9 : u === "mi" ? 1e6 : u ? 1e3 : 1) || 0; };

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PINKWARD · Legends Idle",
   "short_name": "PINKWARD",
-  "version": "1.3.1",
+  "version": "1.4",
   "description": "Sua coach no Legends Idle: treina cada campeão do básico ao avançado, monta a build do time pelo Poder do jogo e cuida da árvore e da mochila.",
   "minimum_chrome_version": "111",
   "permissions": ["storage", "notifications", "alarms"],
@@ -10,7 +10,7 @@
   "background": { "service_worker": "sw.js" },
   "content_scripts": [
     { "matches": ["https://legendsidle.lol/*"], "js": ["pw-teclas.js"], "run_at": "document_start" },
-    { "matches": ["https://legendsidle.lol/*"], "js": ["pw-idioma.js", "dados.js", "pw-contas.js", "pw-treino.js", "pw-lista.js", "pw-marca.js", "pw-cara.js", "pw-painel.js"], "run_at": "document_idle" }
+    { "matches": ["https://legendsidle.lol/*"], "js": ["pw-linguas.js", "pw-idioma.js", "dados.js", "pw-contas.js", "pw-treino.js", "pw-lista.js", "pw-marca.js", "pw-cara.js", "pw-painel.js"], "run_at": "document_idle" }
   ],
   "action": { "default_title": "Abrir a PINKWARD", "default_icon": { "16": "icones/16.png", "32": "icones/32.png", "48": "icones/48.png" } },
   "icons": { "16": "icones/16.png", "32": "icones/32.png", "48": "icones/48.png", "128": "icones/128.png" }
