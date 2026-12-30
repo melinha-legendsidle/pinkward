@@ -1,9 +1,9 @@
 {
- "chrome": "1.3",
- "firefox": "1.3",
+ "chrome": "1.3.1",
+ "firefox": "1.3.1",
  "novo": {
-  "pt": "Botão Refinar corrigido e build nova, com Poder e farm juntos. Os automáticos agora vêm PAUSADOS: liga o que você quiser nas Regras.",
-  "en": "Refine button fixed and a new build score with Power and farm. Automatic features now start PAUSED: turn on what you want in Rules.",
-  "es": "Botón Refinar corregido y build nueva, con Poder y farmeo juntos. Lo automático empieza en PAUSA: activa lo que quieras en Reglas."
+  "pt": "Correção urgente: a build não troca mais Poder demais por farm. Cada 1% de Poder precisa trazer 10% de farm. Atualiza e monta de novo.",
+  "en": "Urgent fix: builds no longer trade too much Power for farm. Every 1% of Power must bring 10% farm. Update and equip again.",
+  "es": "Corrección urgente: la build ya no cambia demasiado Poder por farmeo. Cada 1% de Poder debe traer 10% de farmeo. Actualiza y arma otra vez."
  }
 }

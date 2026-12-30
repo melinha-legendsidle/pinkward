@@ -16,7 +16,7 @@ Eu sou coach de League of Legends, e queria um coach pro [Legends Idle](https://
 
 ## 🛡️ Montar build com um clique
 
-Ela olha o baú, a mochila e o que cada campeão tá vestindo, testa no próprio jogo e deixa o melhor em cada um. Cada item ganha uma nota que junta **Poder e farm**, e troca que baixa o Poder do jogo não passa.
+Ela olha o baú, a mochila e o que cada campeão tá vestindo, testa no próprio jogo e deixa o melhor em cada um. Cada item ganha uma nota que junta **Poder e farm**, e o Poder só cai se o farm pagar: cada 1% de Poder tem que trazer pelo menos 10% de farm, e ninguém perde mais de 2%.
 
 Ela também respeita os limites do jogo. Tipo a Zeri, que trava em 1,5 ataque por segundo: passou disso, mais velocidade quase não rende. E quanto mais você joga, melhor ela acerta, porque aprende com os abates por hora que o jogo mostra pra você.
 
@@ -122,7 +122,7 @@ No Firefox, baixa o ZIP novo e carrega ele no lugar do antigo.
 
 No Chrome, baixa o ZIP de novo e troca os arquivos da pasta pelos novos. Ela se recarrega sozinha, e suas regras continuam. Quem usa o GitHub Desktop só clica em **Pull origin**.
 
-Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.3 é mais nova que a 9.9.
+Vem da 9.9? É isso mesmo, a contagem recomeçou no lançamento: a 1.3.1 é mais nova que a 9.9.
 
 ## Bom saber
 
