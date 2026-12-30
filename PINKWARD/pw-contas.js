@@ -155,5 +155,5 @@ const PW = (() => {
 
   /* ---------- relógio do jogo: o dia vira às 6h de Brasília ---------- */
   const dia = a => new Date(a - 9 * 36e5).toISOString().slice(0, 10); function viraEm(a, segunda) { const d = new Date(a); d.setUTCHours(9, 0, 0, 0); while (+d <= a || (segunda && d.getUTCDay() !== 1)) d.setUTCDate(d.getUTCDate() + 1); return d - a; }
-  return { ge, abriu, D, I, C, LETRAS, GANHO, POSTURA, APICE, ZN, PORNOME, FAIXA_OURO, JUNTAR, norm, inteiro, curto, numero, tempo, cartao, zonaDe, parteXp, conselho, xpAte, rotulo, chaveI, nomeI, daChave, forca, forcaDaFaixa, combina, planejar, palpite, trios, pontos, gasto, mapa, lerNo, lerArvore, nota, contexto, caminho, escolhido, segundo, rota, supor, quando, chaveV, faixaV, normalV, desconto, valido, foto, mudou, quemUsa, passa, selos, indicados, refino, dia, viraEm, nl };
+  return { ge, abriu, D, I, C, LETRAS, GANHO, POSTURA, APICE, ZN, PORNOME, FAIXA_OURO, JUNTAR, norm, inteiro, curto, numero, tempo, cartao, zonaDe, parteXp, conselho, xpAte, rotulo, chaveI, nomeI, daChave, forca, FAIXAS, forcaDaFaixa, combina, planejar, palpite, trios, pontos, gasto, mapa, lerNo, lerArvore, nota, contexto, caminho, escolhido, segundo, rota, supor, quando, chaveV, faixaV, normalV, desconto, valido, foto, mudou, quemUsa, passa, selos, indicados, refino, dia, viraEm, nl };
 })();

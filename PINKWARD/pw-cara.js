@@ -40,6 +40,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .modo3{margin:12px 0 4px}.modo3 .lin{gap:6px;flex-wrap:wrap}.modo3 p{margin:6px 0 0}
 .trv{gap:6px;flex-wrap:wrap;margin:8px 0 10px}.trava1{display:flex;align-items:center;gap:5px;border:0;background:var(--placa2);color:var(--claro);padding:4px 9px;clip-path:var(--corte0);cursor:pointer;opacity:.75}.trava1.on{background:var(--rosa);opacity:1}.trava1:hover{opacity:1}
 .previa .pve{gap:8px;margin:5px 0 0}.previa .sai1{opacity:.7}
+.ctb{height:7px;background:var(--placa2);margin-top:4px}.ctb i{display:block;height:100%;background:var(--rosa)}.ctv{width:26px;flex:none}
 .esses{display:flex;flex-wrap:wrap;gap:6px;max-height:230px;overflow:auto;margin:8px 0;padding:2px}.esses button{position:relative;border:0;background:var(--placa2);padding:4px;clip-path:var(--corte0);cursor:pointer}.esses button[hidden]{display:none}.esses button[aria-pressed=true]{background:var(--rosa)}.esses .it{width:38px;height:38px;display:block}.esses span{position:absolute;right:3px;bottom:2px;font-size:11.5px;font-weight:800;background:#170810;padding:0 3px}
 .esq{width:260px;text-align:left}
 .etq{position:fixed;z-index:6;pointer-events:none;font-size:13px;font-weight:700;padding:4px 10px;background:#2a0b1b;color:#fff;box-shadow:inset 4px 0 #a58394;white-space:nowrap}.etq[hidden]{display:none}.etq.sim{box-shadow:inset 4px 0 #6ff0c2}.etq.talvez{box-shadow:inset 4px 0 #ffc46b}

@@ -149,10 +149,10 @@ const PWF = (() => {
     ezreal: [1, 0, .95, 1, [[120, 1.3, .4, 0, 3.3, 1], [300, 1.15, 1, 0, 6, 1, 1], [280, .6, .75, 0, 10, 1, 1]]],
     galio: [.5, 0, .74, 2.4, [[210, 0, .7, 0, 7, 3, 0, .08], [126, 1, .4, 0, 3, 3], [180, 0, .9, 0, 14, 3], [192, 0, .8, 0, 7, 2]]],
     garen: [.5, 0, .75, 2.6, [[150, 1.5, 0, 0, 8, 1], [112, 3.64, 0, 0, 6, 3]]],
-    irelia: [.5, .2, .76, 2.6, [[85, .8, 0, 0, 5, 1], [150, 1.2, 1.5, 0, 12, 2], [230, 0, 1, 0, 10, 2], [30, .1, 0, 0, 1, 1, 1]]],
+    irelia: [.5, .2, .76, 2.6, [[85, .8, 0, 0, 5, 1], [150, 1.2, 1.5, 0, 12, 2], [230, 0, 1, 0, 10, 2], [0, .2, 0, 0, 0, 1, 1], [67, 0, 0, 0, 0, 1]]],
     katarina: [.5, 0, .77, 2.6, [[220, 0, .4, 0, 7, 3], [60, .4, .25, 0, 5, 1], [400, .6, 1, 0, 5, 3, 1]]],
-    locke: [.5, 0, .81, 2, [[397, 0, 2.07, 0, 6, 1], [220, 0, .9, 0, 10, 2], [44, 0, .1, 0, 1, 1]]],
-    lulu: [.5, 0, .73, 2.2, [[300, 0, .75, 0, 7, 2], [230, 0, .5, 0, 8, 1], [129, 0, .15, 0, 1.2, 1]]],
+    locke: [.5, 0, .81, 2, [[397, 0, 2.07, 0, 6, 1], [220, 0, .9, 0, 10, 2], [62, 0, .14, 0, 0, 1]]],
+    lulu: [.5, 0, .73, 2.2, [[300, 0, .75, 0, 7, 2], [230, 0, .5, 0, 8, 1], [129, 0, .15, 0, 0, 1]]],
     lux: [.5, 0, .78, 2.2, [[240, 0, .75, 0, 10, 2], [265, 0, .8, 0, 8, 3], [219, 0, .35, 0, 5, 2]]],
     singed: [.5, 0, .78, 2.4, [[60, 0, .425, 0, 1, 3], [90, 0, .55, 0, 8, 1, 0, .08]]],
     sion: [.5, 0, .75, 2.4, [[350, 2.4, 0, 0, 6, 3], [140, 0, .4, 0, 11, 3, 0, .14], [205, 0, .55, 0, 8, 2]]],
@@ -162,35 +162,95 @@ const PWF = (() => {
     zeri: [1.1, 0, .73, 1, [[190, 1, .5, 0, 8, 1], [160, 0, 1.1, 0, 6, 1, 0, .11]]]
   }, forca = {};
   const esc = n => Math.exp(Math.log(1621) * ((Math.max(1, n) - 1) / 999) ** 1.08), adB = n => (n < 20 ? 53 + (n - 1) * 2.25 : Math.min(120, 96 + (n - 20) * .09)) * esc(n), hpB = n => (n < 20 ? 590 + (n - 1) * 54 : 1630 + Math.min(180, (n - 20) * 1)) * esc(n);
-  const NM = [["Dano de ataque", "ad"], ["Poder de habilidade", "ap"], ["Força adaptativa", "ada"], ["Velocidade de ataque", "as"], ["Chance de crítico", "cr"], ["Dano crítico", "dc"], ["Aceleração de habilidade", "ah"], ["Letalidade", "le"], ["Penetração de armadura", "pa"], ["Penetração mágica", "pm"], ["Vida", "hp"], ["Velocidade de movimento", "ms"], ["Vampirismo universal", "vu"], ["Roubo de vida", "rv"]];
+  /* A que habilidade cada linha do KIT pertence, pra "Dano com Q" e "Recarga de W" da árvore. P = passiva. */
+  const LET = { ahri: "QWE", "aurelion-sol": "QP", braum: "QP", darius: "QWP", draven: "QE", ezreal: "QWE", galio: "QPWE", garen: "QE", irelia: "QWEPP", katarina: "QEP", locke: "QEP", lulu: "QEP", lux: "QEP", singed: "QE", sion: "QWE", twitch: "PE", yasuo: "QE", yone: "QW", zeri: "WP" };
+  /* Passiva do campeão (wiki, 30/12/2026). as: velocidade de ataque que ela já dá, na média da luta; por isso a do item rende menos.
+     cr: crítico acima de 100% vira ataque. trv: velocidade acima da trava vira ataque. rm: resistência mágica vira dano da passiva.
+     qa: habilidade que recarrega com velocidade de ataque, com o mínimo. gira: habilidade que bate mais vezes com velocidade de ataque. */
+  const PAS = { ezreal: { as: 40 }, irelia: { as: 80 }, galio: { as: 15, rm: [1, .6] }, twitch: { as: 22 }, locke: { as: 25 }, draven: { as: 10 }, lulu: { as: 6 }, garen: { gira: [1, 175] }, yasuo: { cr: .5, qa: { 0: [4, 1.33] } }, yone: { cr: .5, qa: { 0: [4, 1.33], 1: [14, 6] } }, zeri: { trv: .6 } };
+  /* A árvore de cada um, com os pontos que a pessoa tem. Só frases que mexem no valor de um atributo de item; o que depende de condição fica de fora. */
+  const arv = {}, arvS = {}, tM = new Map(), AT = { AD: "ad", AP: "ap", "Dano de ataque": "ad", "Poder de habilidade": "ap", Armadura: "ar", "Resistência mágica": "rm", "Vida máxima": "hp", "Mana máxima": "mn", "Velocidade de ataque": "as", "Aceleração de habilidade": "ah", "Chance de crítico": "cr", "Dano crítico": "dc", "Penetração mágica": "pmp", "Penetração de armadura": "pa", Letalidade: "le", "Velocidade de movimento": "msp" }, SOMA = new Set(["as", "ah", "cr", "dc", "pmp", "pa", "le", "msp"]), nb = x => +x.replace(/\./g, "").replace(",", ".");
+  function poeArv(id, b) { const k = Object.keys(b || {}).sort().map(q => q + b[q]).join(); if (arvS[id] === k) return; arvS[id] = k; arv[id] = b; }
+  // SEM: 1 = sem a passiva do campeão, 2 = sem a árvore. Serve pra mostrar de onde vem o farm.
+  let SEM = 0; const VAZIA = { mu: {}, so: {}, vira: [], cada: [], asx: [], dq: {}, rq: {}, db: 0, dh: 0, dt: 0, mag: {}, proc: [] };
+  const STP = { AP: "ap", AD: "ad", "AD de bônus": "so", "Vida máxima": "hp", "Vida de bônus": "hb", Armadura: "ar", "Resistência mágica": "rm", "Mana máxima": "mn" };
+  function golpeA(q, txt, f) {
+    const m = /^(?:A cada ([\d.,]+) s de luta|Ao usar ([QWE]|uma habilidade)|Quando ([QWE]|uma habilidade|um ataque básico) acerta)(?: \(uma vez a cada (\d+)\))?(, se [^:]*)?: (.*)$/.exec(q); if (!m) return null; const s = {}; let mg = 0, n = 1, tem = 0;
+    for (const z of m[6].split(/;\s*/)) { const d = /(?:causa|queima:?) (.+?) de dano (mágico|físico|verdadeiro)(.*)$/.exec(z); if (!d || /do alvo/.test(d[1])) continue; for (const p of d[1].matchAll(/([\d.,]+)% d[aeo] (AP|AD de bônus|AD|Vida máxima|Vida de bônus|Armadura|Resistência mágica|Mana máxima)/g)) { s[STP[p[2]]] = (s[STP[p[2]]] || 0) + nb(p[1]) / 100; tem = 1; } mg = d[2] === "mágico" ? 1 : 0; const w = /nos (\d+) monstros/.exec(z); n = Math.max(n, w ? +w[1] : /em volta|linha|cone/.test(z) ? 3 : 1); }
+    if (!tem) return null; const r = /Recarga: ([\d.,]+) s/.exec(txt); return { k: m[1] ? "T" : (m[2] || m[3]) === "um ataque básico" ? "A" : (m[2] || m[3])[0] === "u" ? "H" : m[2] || m[3], p: m[1] ? nb(m[1]) : 0, ea: +m[4] || 1, rc: r ? nb(r[1]) : 0, s, mg, n, f: f * (m[5] ? .5 : 1) };
+  }
+  function tree(id) {
+    if (SEM & 2) return VAZIA; const ch = id + "|" + (arvS[id] || ""); if (tM.has(ch)) return tM.get(ch); const o = { mu: {}, so: {}, vira: [], cada: [], asx: [], dq: {}, rq: {}, db: 0, dh: 0, dt: 0, mag: {}, proc: [] }, b = arv[id] || {}, T = C[id] && C[id].p ? C[id].p.flatMap(p => p.t || []) : [];
+    for (const n of T) {
+      const pt = +b[n[0]] || 0; if (!pt) continue; const f = Math.min(1, pt / (n[3] || 1));
+      for (const q of (n[5] || "").split(/\.\s+|\.$/)) {
+        let m; if (m = /^Ganha (AD|AP) igual a ([\d.,]+)% de (AP|AD de bônus|Vida de bônus)$/.exec(q)) o.vira.push([m[3] === "AP" ? "ap" : m[3] === "AD de bônus" ? "ad" : "hp", AT[m[1]], nb(m[2]) / 100 * f]);
+        else if (m = /^A cada ([\d.,]+) de (Armadura|Resistência mágica|Mana máxima), ganha \+([\d.,]+) de (AD|AP)$/.exec(q)) o.cada.push([AT[m[2]], AT[m[4]], nb(m[3]) / nb(m[1]) * f]);
+        else if (m = /^A cada ([\d.,]+)% de Velocidade de ataque, ganha \+([\d.,]+)% de (Poder de habilidade|Dano causado), até ([\d.,]+)%$/.exec(q)) o.asx.push([m[3] === "Dano causado" ? "d" : "ap", nb(m[2]) / nb(m[1]) / 100 * f, nb(m[4]) / 100 * f]);
+        else if (m = /^Dano com (ataques básicos|habilidades|[QWER]) \+([\d.,]+)%$/.exec(q)) { const v = nb(m[2]) / 100 * f; m[1] === "habilidades" ? o.dh += v : m[1][0] === "a" ? o.db += v : o.dq[m[1]] = (o.dq[m[1]] || 0) + v; }
+        else if (m = /^Recarga de ([QWER]) [−-]([\d.,]+)%$/.exec(q)) o.rq[m[1]] = (o.rq[m[1]] || 0) + nb(m[2]) / 100 * f;
+        else if (m = /^(?:Todo dano|Dano causado) \+([\d.,]+)%(, se (.*))?$/.exec(q)) o.dt += nb(m[1]) / 100 * f * (!m[2] ? 1 : /elite|chefe/.test(m[3]) ? .25 : /menos de/.test(m[3]) ? .35 : .5);
+        else if (m = golpeA(q, n[5], f)) o.proc.push(m);
+        else if (m = /^O dano de (ataques básicos|[QWER]) vira mágico$/.exec(q)) o.mag[m[1][0] === "a" ? "A" : m[1]] = 1;
+        else if ((m = /^(.+?) \+([\d.,]+)(%?)$/.exec(q)) && AT[m[1]] && m[1] !== "AD" && m[1] !== "AP") { const k = AT[m[1]], v = nb(m[2]) * f; if (SOMA.has(k)) o.so[k] = (o.so[k] || 0) + v; else if (m[3]) o.mu[k] = (o.mu[k] || 0) + v / 100; }
+      }
+    }
+    if (tM.size > 200) tM.clear(); tM.set(ch, o); return o;
+  }
+  /* Atributos do corpo já com passiva e árvore: vida, armadura e resistência que viram ataque ou poder, velocidade que a passiva já dá, crítico e velocidade que sobram. */
+  function corpoP(id, n, s) {
+    const a = tree(id), P = SEM & 1 ? {} : PAS[id] || {}, e = esc(n), g = k => (s[k] || 0) + (a.so[k] || 0), mu = k => 1 + (a.mu[k] || 0); let ba = s.ad || 0, ap = s.ap || 0; if (s.ada) ap > ba ? ap += s.ada : ba += s.ada * .6;
+    // passiva de item que transforma um atributo em outro
+    const tem = k => (s._ || []).includes(k), mana = s.mn || 0, hp0 = hpB(n), hpT = (hp0 + (s.hp || 0) * (tem("warmogs-armor") ? 1.12 : 1) + (tem("fimbulwinter") || tem("winters-approach") ? .15 * mana : 0)) * mu("hp"), hx = { hp: hpT - hp0, ar: (s.ar || 0) * (mu("ar") + (tem("shield-of-molten-stone") ? .2 : 0)), rm: (s.rm || 0) * mu("rm"), mn: (s.mn || 0) * mu("mn") }, ad0 = ba, ap0 = ap, as = g("as") + (P.as || 0);
+    for (const [de, pra, v] of a.vira) { const q = v * (de === "hp" ? hx.hp : de === "ap" ? ap0 : ad0); pra === "ad" ? ba += q : ap += q; } for (const [de, pra, v] of a.cada) { const q = v * hx[de]; pra === "ad" ? ba += q : ap += q; }
+    if (tem("atmas-impaler")) ba += .015 * hpT; if (tem("overlords-bloodmail")) ba += .025 * hx.hp; if (tem("manamune") || tem("muramana")) ba += .02 * hx.mn; if (tem("riftmaker")) ap += .02 * hx.hp; if (tem("seraphs-embrace")) ap += .02 * mana; else if (tem("archangels-staff")) ap += .01 * mana; if (tem("rabadons-deathcap")) ap *= 1.3;
+    let dm = 1 + a.dt; for (const [k, v, m] of a.asx) { const q = Math.min(m, v * as); k === "d" ? dm += q : ap *= 1 + q; }
+    let cr = g("cr") / 100 * (DOBRA.has(id) ? 2 : CRIT.has(id) ? 1 : .25); if (P.cr) { ba += Math.max(0, cr - 1) * 100 * P.cr * e; cr = Math.min(1, cr); }
+    if (P.trv) { const b = (KIT[id][2]), so = as - (TRAVA[id] / b - 1) * 100; if (so > 0) ba += so * P.trv * e; }
+    const adt = (adB(n) + ba) * mu("ad"); return { ad: adt, so: adt - adB(n), ap: ap * mu("ap"), as, cr, hp: hpT, hb: hx.hp, ar: hx.ar, mn: hx.mn, ad0, ap0, rm: hx.rm, ah: 1 + g("ah") / 100, dm, g, a, P, dc: (DOBRA.has(id) ? .9 : .75) + g("dc") / 100 };
+  }
+  const NM = [["Armadura", "ar"], ["Resistência mágica", "rm"], ["Mana", "mn"], ["Dano de ataque", "ad"], ["Poder de habilidade", "ap"], ["Força adaptativa", "ada"], ["Velocidade de ataque", "as"], ["Chance de crítico", "cr"], ["Dano crítico", "dc"], ["Aceleração de habilidade", "ah"], ["Letalidade", "le"], ["Penetração de armadura", "pa"], ["Penetração mágica", "pm"], ["Vida", "hp"], ["Velocidade de movimento", "ms"], ["Vampirismo universal", "vu"], ["Roubo de vida", "rv"]];
   const memo = new Map(), atr = (x, n) => { const k = [x.id, x.l, x.r || 0, x.f || 0, n].join(); if (!memo.has(k)) { if (memo.size > 4000) memo.clear(); const o = {}; for (const [nm, v, pc] of PWT_L.atrib(x.id, x.l, x.r || 0, x.f || 0, n)) { const q = NM.find(z => z[0] === nm); if (q) o[q[1] + (pc && (q[1] === "pm" || q[1] === "ms") ? "p" : "")] = v; } memo.set(k, o); } return memo.get(k); };
-  const soma = (l, n) => { const s = {}; for (const x of l) { const a = atr(x, n); for (const k in a) s[k] = (s[k] || 0) + a[k]; } return s; };
+  const soma = (l, n) => { const s = { _: l.map(x => x.id) }; for (const x of l) { const a = atr(x, n); for (const k in a) s[k] = (s[k] || 0) + a[k]; } return s; };
   // Quantos ataques por segundo contam: os 2 primeiros inteiros, o resto pela metade.
-  const TRAVA = { zeri: 1.5 }, ataques = (as, id) => { const v = (KIT[id] || KIT.ahri)[2] * (1 + as / 100), q = TRAVA[id]; return { v, q, vale: q ? Math.min(q, v) + Math.max(0, v - q) * .25 : v > 2 ? 2 + (v - 2) / 2 : v }; };
+  const TRAVA = { zeri: 1.5 }, ataques = (as, id) => { const v = (KIT[id] || KIT.ahri)[2] * (1 + as / 100), q = TRAVA[id]; return { v, q, vale: q ? Math.min(q, v) : v > 2 ? 2 + (v - 2) / 2 : v }; };
   /* Limpar um bando, golpe a golpe: o que passa da vida do monstro se perde, então 10% a mais de dano só ajuda se tirar um golpe da conta.
      Vida, armadura e tamanho do bando por zona (wiki, 29/12/2026). [vida no nível de baixo, no de cima, armadura, resistência, quantos]. FORCA e ANDAR saíram dos abates por hora que o Mapa do jogo mostra. */
   const BICHO = { "Rota do Meio": [[2331, 13200, 3, 0, 3], [1231, 6949, 0, 0, 3]], "Krugs · Azul": [[8150, 10100, 42, 42, 1], [2119, 2636, 20, 20, 1], [362, 451, 20, 20, 6]], "Lobos · Azul": [[16300, 13000, 42, 42, 1], [2956, 2346, 20, 20, 2]], "Acuâminas · Azul": [[16900, 16200, 42, 42, 1], [2044, 1959, 20, 20, 5]], "Rubrivira · Azul": [[31000, 16000, 42, 42, 1], [6222, 3214, 20, 20, 2]], "Rota Superior": [[20300, 31700, 8, 0, 3], [9280, 14500, 0, 0, 3]], "Gromp · Azul": [[34900, 31500, 42, 42, 1], [4533, 4095, 42, 42, 2]], "Azuporã · Azul": [[66900, 52600, 42, 42, 1], [13100, 10300, 20, 20, 2]] };
-  const FORCA = 2, ANDAR = 4, tm = new Map(), noNivel = n => (PW.ZN.filter(z => z.de <= n && BICHO[z.n]).pop() || { n: "Krugs · Azul" }).n;
+  const HV = [.76, .88, 1, 1.12, 1.24], FORCA = 1.2, ANDAR = 4, tm = new Map(), noNivel = n => (PW.ZN.filter(z => z.de <= n && BICHO[z.n]).pop() || { n: "Krugs · Azul" }).n;
   function bando(z, n) { const q = PW.ZN.find(y => y.n === z), k = BICHO[z] ? z : noNivel(n), y = PW.ZN.find(w => w.n === k), l = BICHO[k], p = Math.min(1, Math.max(0, (n - y.de) / (y.ate - y.de))), x = q && !BICHO[z] || n > y.ate + 20 ? esc(n) / esc(y.ate) : 1; return l.flatMap(([a, b, ar, rm, m]) => Array.from({ length: m }, () => [(a + (b - a) * p) * x, ar, rm])); }
   // Segundos pra matar o bando inteiro.
+  // Os golpes de um corpo: de quanto em quanto tempo sai cada um, quanto tira e em quantos.
+  function golpes(id, n, l) {
+    const B = corpoP(id, n, soma(l, n)), { ad, ap, so, hp, g, a: tr, P } = B, K = KIT[id] || KIT.ahri, L1 = LET[id] || "", e = esc(n), mc = 1 + Math.min(1, B.cr) * (B.dc + Math.max(0, B.cr - 1) * .5), as = ataques(B.as, id).vale, hm = K[3];
+    const F = [], poe = (x, mg) => { if (mg) { x.m += x.a; x.a = 0; } x.a *= B.dm; x.m *= B.dm; F.push(x); }; poe({ p: 1 / as, a: ad * mc * K[0] * (1 + tr.db), m: 0, n: 1, t: .2, q: "A" }, tr.mag.A); if (K[1]) poe({ p: 1 / K[1], a: ad * mc * K[0], m: 0, n: 1, t: .4, q: "A" });
+    K[4].forEach(([f, a, p, h, cd, m, bo, tv], i) => { const q = L1[i]; if (SEM & 1 && q === "P") return; const v = f * e + h * hp + (P.rm && P.rm[0] === i ? P.rm[1] * B.rm : 0), junto = !cd, qa = P.qa && P.qa[i], mm = (junto ? 1 : hm * (P.gira && P.gira[0] === i ? 1 + B.as / P.gira[1] : 1)) * (1 + (tr.dq[q] || 0) + (q !== "P" ? tr.dh : 0)), per = junto ? 1 / as : (qa ? cd * Math.max(qa[1], qa[0] * (1 - Math.min(.67, B.as * .006))) / (qa[0] * .6) : cd / B.ah) * (1 - Math.min(.6, tr.rq[q] || 0)); poe({ p: per, tv: tv || 0, a: mm * (a * (bo ? so : ad) + (a > p ? v : 0)), m: mm * (p * ap + (a > p ? 0 : v)), n: Math.max(1, Math.round(m)), t: .3, q }, tr.mag[q]); });
+    const hz = q => q === "H" ? F.reduce((s, x) => s + ("QWE".includes(x.q) ? 1 / x.p : 0), 0) : Math.max(0, ...F.filter(x => x.q === q).map(x => 1 / x.p)); for (const x of tr.proc) { const h = x.k === "T" ? 1 / x.p : x.k === "A" ? as : hz(x.k); if (!(h > 0)) continue; let v = 0; for (const k in x.s) v += x.s[k] * (B[k] || 0); v *= x.f * Math.max(1, hm * .5); const p = Math.max(.4, x.rc, x.ea / h); poe({ p, a: x.mg ? 0 : v, m: x.mg ? v : 0, n: x.n, t: p * .5, q: "T" }); }
+    return { F, B, tr };
+  }
   function tempo(id, n, l, z, fo) {
-    const s = soma(l, n), g = k => s[k] || 0, K = KIT[id] || KIT.ahri, e = esc(n); let ad = adB(n) + g("ad"), ap = g("ap"); if (g("ada")) ap > g("ad") ? ap += g("ada") : ad += g("ada") * .6;
-    const cr = g("cr") / 100 * (DOBRA.has(id) ? 2 : CRIT.has(id) ? 1 : .25), mc = 1 + Math.min(1, cr) * (.75 + g("dc") / 100 + Math.max(0, cr - 1) * .5), hp = hpB(n) + g("hp"), as = ataques(g("as"), id).vale, ah = 1 + g("ah") / 100, hm = K[3], so = ad - adB(n), FO = fo || forca[id] || FORCA, passa = (r, pc, fx) => { const q = r * (1 - Math.min(.8, pc / 100)); return 100 / (100 + Math.max(0, q - fx)) * (1 + Math.max(0, fx - q) * .0015); };
-    const F = [{ p: 1 / as, a: ad * mc * K[0], m: 0, n: 1, t: .2 }]; if (K[1]) F.push({ p: 1 / K[1], a: ad * mc * K[0], m: 0, n: 1, t: .4 }); for (const [f, a, p, h, cd, m, bo, tv] of K[4]) { const v = f * e + h * hp; F.push({ p: cd / ah, tv: (tv || 0), a: hm * (a * (bo ? so : ad) + (a > p ? v : 0)), m: hm * (p * ap + (a > p ? 0 : v)), n: Math.max(1, Math.round(m)), t: .3 }); }
-    const base = bando(z, n), pa = g("pa"), le = g("le"), pp = g("pmp"), pm = g("pm"); let tot = 0; for (const hv of [.92, 1, 1.08]) { const M = base.map(([v, ar, rm]) => [v * hv / FO, passa(ar, pa, le), passa(rm, pp, pm), Math.min(v * hv, 1200 * e) / FO]).sort((a, b) => a[0] - b[0]), L = F.map(x => ({ ...x })); let c = 0, i = 0; while (M.length && i++ < 400) { let x = L[0]; for (const y of L) if (y.t < x.t) x = y; c = x.t; x.t += x.p; for (let j = 0; j < Math.min(x.n, M.length); j++) M[j][0] -= x.a * M[j][1] + x.m * M[j][2] + (x.tv ? x.tv * M[j][3] * M[j][2] : 0); for (let j = M.length - 1; j >= 0; j--) if (M[j][0] <= 0) M.splice(j, 1); } tot += c; } return tot / 3;
+    const { F, B } = golpes(id, n, l), { g } = B, e = esc(n), FO = fo || forca[id] || FORCA, passa = (r, pc, fx) => { const q = r * (1 - Math.min(.8, pc / 100)); return 100 / (100 + Math.max(0, q - fx)) * (1 + Math.max(0, fx - q) * .0015); };
+
+    const base = bando(z, n), pa = g("pa"), le = g("le"), pp = g("pmp"), pm = g("pm"); let tot = 0; for (const hv of HV) { const M = base.map(([v, ar, rm]) => [v * hv / FO, passa(ar, pa, le), passa(rm, pp, pm), Math.min(v * hv, 1200 * e) / FO]).sort((a, b) => a[0] - b[0]), L = F.map(x => ({ ...x })); let c = 0, i = 0; while (M.length && i++ < 400) { let x = L[0]; for (const y of L) if (y.t < x.t) x = y; c = x.t; x.t += x.p; for (let j = 0; j < Math.min(x.n, M.length); j++) M[j][0] -= x.a * M[j][1] + x.m * M[j][2] + (x.tv ? x.tv * M[j][3] * M[j][2] : 0); for (let j = M.length - 1; j >= 0; j--) if (M[j][0] <= 0) M.splice(j, 1); } tot += c; } return tot / HV.length;
   }
   function dano(id, n, l, z) {
-    const k = [id, n, z, forca[id] || 0, ...l.map(x => x.id + x.l + (x.r || 0) + "f" + (x.f || 0)).sort()].join("|"); if (tm.has(k)) return tm.get(k); const s = soma(l, n), g = q => s[q] || 0, v = -Math.log(tempo(id, n, l, z) + ANDAR / (1 + (g("ms") / 330 + g("msp") / 100))) + .04 * Math.log(hpB(n) + g("hp")) + .1 * Math.min(.3, (g("vu") + g("rv")) / 100 * .4); if (tm.size > 5000) tm.clear(); tm.set(k, v); return v;
+    const k = [id, SEM, arvS[id] || "", n, z, forca[id] || 0, ...l.map(x => x.id + x.l + (x.r || 0) + "f" + (x.f || 0)).sort()].join("|"); if (tm.has(k)) return tm.get(k); const B = corpoP(id, n, soma(l, n)), g = B.g, v = -Math.log(tempo(id, n, l, z) + ANDAR / (1 + (g("ms") / 330 + g("msp") / 100))) + .04 * Math.log(B.hp) + .1 * Math.min(.3, (g("vu") + g("rv")) / 100 * .4); if (tm.size > 5000) tm.clear(); tm.set(k, v); return v;
+  }
+  /* De onde vem o farm: quanto cai sem cada item, sem a árvore e sem a passiva; de que golpe sai o dano; o que vira ataque ou poder. */
+  function partes(id, n, l, z) {
+    const d0 = dano(id, n, l, z), pc = d => Math.round((1 - Math.exp(d - d0)) * 100), sem = (m, f) => { SEM = m; try { return f(); } finally { SEM = 0; } }, { F, B, tr } = golpes(id, n, l), s = {}; let tot = 0; for (const x of F) { const v = ((x.a + x.m) * (1 + (x.n - 1) * .5)) / x.p; s[x.q] = (s[x.q] || 0) + v; tot += v; }
+    const v = []; for (const [de, pra, k] of tr.vira) v.push([de, pra, Math.round(k * (de === "hp" ? B.hb : de === "ap" ? B.ap0 : B.ad0))]); for (const [de, pra, k] of tr.cada) v.push([de, pra, Math.round(k * B[de])]);
+    return { itens: l.map(x => [x, pc(dano(id, n, l.filter(y => y !== x), z))]).sort((a, b) => b[1] - a[1]), arv: pc(sem(2, () => dano(id, n, l, z))), pas: pc(sem(1, () => dano(id, n, l, z))), golpes: Object.entries(s).map(([k, q]) => [k, Math.round(q / tot * 100)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]), vira: v.filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]) };
   }
   // Efeito do item: 1 = dano que pega sempre, 1,2 = pega o bando todo, 0,25 = só em elite e chefe, 0,1 = defesa.
   const BANDO = new Set("statikk-shiv ionic-spark ravenous-hydra titanic-hydra profane-hydra stridebreaker sunfire-aegis hollow-radiance liandrys-torment blackfire-torch hextech-rocketbelt ludens-echo malignance unending-despair turbo-chemtank demonic-embrace hellfire-hatchet detonation-orb iceborn-gauntlet navori-flickerblade".split(" ")), CHEFE = new Set("eclipse endless-hunger imperial-mandate knights-vow".split(" ")), DEFESA = new Set("adaptive-helm armored-advance chainlaced-crushers fimbulwinter kaenic-rookern maw-of-malmortius protoplasm-harness redemption thornmail wordless-promise winters-approach deaths-dance banshees-veil force-of-nature warmogs-armor celestial-opposition plated-steelcaps mercurys-treads crown-of-the-shattered-queen edge-of-night frozen-heart gargoyle-stoneplate guardian-angel immortal-shieldbow jaksho-the-protean locket-of-the-iron-solari mercurial-scimitar mikaels-blessing moonstone-renewer radiant-virtue randuins-omen shield-of-molten-stone spectral-cutlass spirit-of-the-ancient-golem spirit-visage zhonyas-hourglass bloodthirster hemomancers-helm athenes-unholy-grail diadem-of-songs echoes-of-helia cloak-of-starry-night frozen-mallet soul-shroud".split(" ")), ANDA = new Set("mobility-boots symbiotic-soles synchronized-souls boots-of-swiftness trailblazer youmuus-ghostblade zephyr phantom-dancer dead-mans-plate shurelyas-battlesong steraks-gage".split(" "));
-  const peso = id => BANDO.has(id) ? 1.2 : CHEFE.has(id) ? .25 : DEFESA.has(id) ? .1 : ANDA.has(id) ? .4 : I[id][5] ? 1 : 0;
+  const SOATR = new Set(["atmas-impaler", "rabadons-deathcap", "archangels-staff"]), peso = id => SOATR.has(id) ? 0 : BANDO.has(id) ? 1.2 : CHEFE.has(id) ? .25 : DEFESA.has(id) ? .1 : ANDA.has(id) ? .4 : I[id][5] ? 1 : 0;
   // O que já está no limite nesse corpo.
   function quebras(id, n, l, z) { const s = soma(l, n), a = ataques(s.as || 0, id), r = []; { const q = tempo(id, n, l, z); if (q < ANDAR * .75) r.push({ t: "anda", v: Math.max(1, Math.round(q)) }); } if (a.q ? a.v > a.q + .05 : a.v >= 2) r.push({ t: a.q ? "trava" : "as", v: Math.round(a.v * 10) / 10 }); const cr = (s.cr || 0) * (DOBRA.has(id) ? 2 : 1); if (CRIT.has(id) && cr > 100) r.push({ t: "cr", v: Math.round(cr) }); if (!CRIT.has(id) && (s.cr || 0) >= 20) r.push({ t: "cr25", v: Math.round(s.cr) }); if ((s.le || 0) > 34 * (1 - (s.pa || 0) / 100) + 4) r.push({ t: "le", v: Math.round(s.le) }); return r; }
   /* Aprende com o jogo da própria pessoa: o jogo mostra quantos monstros o campeão abate por hora, e a força da conta se ajusta até bater.
      Fica guardado só no navegador dela. Nada é enviado. */
   function aprende(id, n, l, z, porHora) { if (!BICHO[z] || !(porHora > 20)) return null; const T = 3600 * bando(z, n).length / porHora; if (T > 120) return null; let a = .3, b = 10; for (let i = 0; i < 16; i++) { const m = Math.sqrt(a * b); if (tempo(id, n, l, z, m) + ANDAR > T) a = m; else b = m; } return { q: Math.round(Math.sqrt(a * b) * 100) / 100, T: Math.round(T * 10) / 10 }; }
-  return { dano, peso, quebras, tempo, aprende, forca };
+  return { dano, peso, quebras, tempo, aprende, forca, poeArv, sgArv: id => arvS[id] || "", tree, partes };
 })();
 /* ---------- o time inteiro de uma vez ----------
    Recebe quem são os campeões, os itens (vestidos e soltos) e quanto cada um vale em cada campeão. Devolve quem veste o quê.
